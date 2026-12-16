@@ -38,7 +38,11 @@ article img{width:100%;aspect-ratio:1;object-fit:contain;background:#efeae6;disp
 .more{grid-column:1/-1;justify-self:center}
 .one{grid-column:1/-1;max-width:560px;justify-self:center;width:100%}
 footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 16px 40px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.pick{margin-top:8px;font:700 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer}.pick[aria-pressed=true]{background:var(--acc);color:#fff}article.on{outline:3px solid var(--acc)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#141214;color:#fff;padding:10px 12px;display:none;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}#bar.on{display:flex}#bar b{font-size:15px}#bar button{font:700 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer}#bar .w{background:var(--wa);color:#fff}#bar .c{background:#fff;color:#141214}#bar .z{background:transparent;color:#fff;border:1px solid #fff}
+.loja body{padding-bottom:90px}.selh{grid-column:1/-1;text-align:center;font:400 28px/1.2 'DM Serif Display',Georgia,serif;margin:4px 0}
+html:not(.loja) .so{display:none}
+#toast{bottom:96px;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -46,10 +50,10 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 16px 40px}
 <header><h1>Preta Chic</h1><p>Acessórios originais com garantia de fábrica · Orlândia-SP</p>
 <div class="sex"><button id="bf" data-g="f">Feminino</button><button id="bm" data-g="m">Masculino</button></div></header>
 <nav><div class="row" id="cat"></div><div class="row" id="sub"></div><div class="row" id="fp"></div><div class="row" id="fc"></div><div class="row" id="fm"></div><div class="row" id="fq"></div></nav>
-<div class="tools"><input id="q" type="search" placeholder="Buscar por nome ou código"><button class="lnk" id="cp">Copiar link desta seção</button><span class="n" id="n"></span></div>
+<div class="tools"><input id="q" type="search" placeholder="Buscar por nome ou código"><button class="lnk so" id="cp">Copiar link desta seção</button><button class="lnk so" id="ws">Enviar esta seção pelo WhatsApp</button><span class="n" id="n"></span></div>
 <main id="grid"><p>Carregando o catálogo…</p></main>
 <footer>Rua 6, 577, Centro, Orlândia-SP · WhatsApp (16) 99359-7667<br>5% de desconto no Pix ou dinheiro · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)</footer>
-<div id="toast"></div>
+<div id="bar"><b id="bn"></b><button class="w" id="sw">Enviar seleção pelo WhatsApp</button><button class="c" id="sc">Copiar link</button><button class="z" id="sv">Ver seleção</button><button class="z" id="sz">Limpar</button></div><div id="toast"></div>
 <script>
 {
 const PAGE='https://pretachic.github.io/Catalago-/';
@@ -66,23 +70,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const IM={},LD={};let D=[],st={g:'f',k:'',s:'',p:'',a:0,o:'',t:'',q:''},lim=48;
 const $=id=>document.getElementById(id);
+const LOJA=/[?&]loja/.test(location.search)||localStorage.getItem('pcLoja')==='1';if(/[?&]loja/.test(location.search))localStorage.setItem('pcLoja','1');if(LOJA)document.documentElement.classList.add('loja');
+let SEL=JSON.parse(localStorage.getItem('pcSel')||'[]'),VS=null;
+const saveSel=()=>{localStorage.setItem('pcSel',JSON.stringify(SEL));bar()};
+const selLink=()=>base()+'#sel-'+SEL.join('.');
+function bar(){$('bar').classList.toggle('on',LOJA&&SEL.length>0);$('bn').textContent=SEL.length+(SEL.length>1?' peças selecionadas':' peça selecionada')}
+function secTxt(){return 'Separei estas opções para você na Preta Chic 💛\n'}
 const okG=x=>x.g==='Unissex'||(st.g==='f'?x.g==='Feminino':x.g==='Masculino');
 const base=()=>PAGE||location.href.split('#')[0];
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Link copiado')}catch(e){prompt0(t)}}
 function prompt0(t){const i=$('q');i.value=t;i.select();toast('Copie o link na caixa de busca')}
-function hash(){if(st.p)return 'p'+st.p;let h=st.g==='f'?'feminino':'masculino';h+='-'+(st.k||'tudo');if(st.s)h+='-s-'+slug(st.s);if(st.a)h+='-ate'+st.a;if(st.o)h+='-cor-'+st.o;if(st.t)h+='-mat-'+st.t;if(st.q)h+='-maq-'+st.q;return h}
-function read(){const h=location.hash.slice(1);st={g:'f',k:'',s:'',p:'',a:0,o:'',t:'',q:''};if(!h)return;if(/^p\w+$/.test(h)){st.p=h.slice(1);const it=D.find(x=>x.c===st.p);if(it)st.g=it.g==='Masculino'?'m':'f';return}
+function hash(){if(VS)return 'sel-'+VS.join('.');if(st.p)return 'p'+st.p;let h=st.g==='f'?'feminino':'masculino';h+='-'+(st.k||'tudo');if(st.s)h+='-s-'+slug(st.s);if(st.a)h+='-ate'+st.a;if(st.o)h+='-cor-'+st.o;if(st.t)h+='-mat-'+st.t;if(st.q)h+='-maq-'+st.q;return h}
+function read(){const h=location.hash.slice(1);st={g:'f',k:'',s:'',p:'',a:0,o:'',t:'',q:''};VS=null;if(!h)return;if(h.startsWith('sel-')){VS=decodeURIComponent(h.slice(4)).split('.').filter(c=>D.some(x=>x.c===c));return}if(/^p\w+$/.test(h)){st.p=h.slice(1);const it=D.find(x=>x.c===st.p);if(it)st.g=it.g==='Masculino'?'m':'f';return}
 const T=h.split('-');st.g=T[0]==='masculino'?'m':'f';if(CATS.some(c=>c[0]===T[1]))st.k=T[1];
 for(let i=2;i<T.length;i++){const t=T[i];if(/^ate\d+$/.test(t))st.a=+t.slice(3);else if(t==='cor')st.o=T[++i]||'';else if(t==='mat')st.t=T[++i]||'';else if(t==='maq')st.q=T[++i]||'';else if(t==='s'){let r=[];while(i+1<T.length&&!['cor','mat','s','maq'].includes(T[i+1])&&!/^ate\d+$/.test(T[i+1]))r.push(T[++i]);st.s=SUBS.find(x=>slug(x)===r.join('-'))||''}}}
 function msg(x){return 'Olá! Vi no catálogo da Preta Chic e quero esta peça:\nCód. '+x.c+'\n'+x.d+(x.m?'\nMaterial: '+x.m:'')+'\nValor: '+brl(x.p)+' (Pix/dinheiro '+brl(x.x)+')\nFoto: '+base()+'p/'+x.c+'.html'}
-function card(x,one){return '<article'+(one?' class="one"':'')+'><img data-i="'+esc(x.c)+'" alt="'+esc(x.d)+'"><div class="b"><h2>'+esc(x.d)+'</h2><div class="m">Cód. '+esc(x.c)+(x.m?' · '+esc(x.m):'')+'</div><div class="p">'+brl(x.p)+'</div><div class="x">Pix ou dinheiro: <strong>'+brl(x.x)+'</strong></div><a class="want" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg(x))+'">Eu quero este</a><a class="lnk send" href="https://wa.me/?text='+encodeURIComponent(x.d+' · '+brl(x.p)+' (Pix '+brl(x.x)+')\n'+base()+'p/'+x.c+'.html')+'">Enviar esta peça pelo WhatsApp</a><button class="lnk" data-c="'+esc(x.c)+'">Copiar link desta peça</button></div></article>'}
+function card(x,one){const on=SEL.includes(x.c);return '<article'+(one?' class="one"':on&&LOJA?' class="on"':'')+'>'+(LOJA?'':'')+'<img data-i="'+esc(x.c)+'" alt="'+esc(x.d)+'"><div class="b"><h2>'+esc(x.d)+'</h2><div class="m">Cód. '+esc(x.c)+(x.m?' · '+esc(x.m):'')+'</div><div class="p">'+brl(x.p)+'</div><div class="x">Pix ou dinheiro: <strong>'+brl(x.x)+'</strong></div><a class="want" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg(x))+'">Eu quero este</a>'+(LOJA?'<button class="pick" data-pk="'+esc(x.c)+'" aria-pressed="'+on+'">'+(on?'✓ Selecionada':'＋ Selecionar para a cliente')+'</button>':'')+'<a class="lnk send so" href="https://wa.me/?text='+encodeURIComponent(x.d+' · '+brl(x.p)+' (Pix '+brl(x.x)+')\n'+base()+'p/'+x.c+'.html')+'">Enviar esta peça pelo WhatsApp</a><button class="lnk so" data-c="'+esc(x.c)+'">Copiar link desta peça</button></div></article>'}
 function draw(){
 $('bf').setAttribute('aria-pressed',st.g==='f');$('bm').setAttribute('aria-pressed',st.g==='m');
 const G=D.filter(okG);
 $('cat').innerHTML='<button data-k="" aria-pressed="'+(!st.k&&!st.p)+'">Tudo</button>'+CATS.filter(c=>G.some(x=>x.k===c[0])).map(c=>'<button data-k="'+c[0]+'" aria-pressed="'+(st.k===c[0])+'">'+c[1]+'</button>').join('');
 const subs=st.k==='colares'?SUBS.filter(s=>G.some(x=>x.k==='colares'&&x.s===s)):[];
 $('sub').innerHTML=subs.length?'<button data-s="" aria-pressed="'+!st.s+'">Todos os colares</button>'+subs.map(s=>'<button data-s="'+esc(s)+'" aria-pressed="'+(st.s===s)+'">'+esc(s)+'</button>').join(''):'';
+if(VS){$('n').textContent='';for(const id of ['cat','sub','fp','fc','fm','fq'])$(id).innerHTML='';const L=VS.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('grid').innerHTML='<h2 class="selh">Peças separadas para você · '+L.length+'</h2>'+L.map(x=>card(x)).join('')+'<button class="lnk more" id="back">Ver o catálogo completo</button>';imgs();return}
 if(st.p){const it=D.find(x=>x.c===st.p);$('n').textContent='';$('grid').innerHTML=it?card(it,1)+'<button class="lnk more" id="back">Ver todas as peças</button>':'<p>Peça não encontrada.</p>';imgs();return}
 const q=slug($('q').value.trim());
 const B=G.filter(x=>(!st.k||x.k===st.k)&&(!st.s||x.s===st.s));
@@ -99,16 +110,22 @@ $('grid').innerHTML=L.slice(0,lim).map(x=>card(x)).join('')+(L.length>lim?'<butt
 function imgs(){for(const im of document.querySelectorAll('img[data-i]')){const c=im.dataset.i;if(IM[c]){im.src=IM[c];im.removeAttribute('data-i');continue}const x=D.find(y=>y.c===c);if(!x||LD[x.f])continue;LD[x.f]=fetch(x.f).then(r=>r.json()).then(m=>{Object.assign(IM,m);imgs()}).catch(()=>{LD[x.f]=0})}}
 function go(){const h='#'+hash();if(location.hash!==h)history.replaceState(null,'',h);lim=48;draw();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.g){st={g:b.dataset.g,k:'',s:'',p:'',a:0,o:'',t:'',q:''};go()}
+if(b.dataset.g){VS=null;st={g:b.dataset.g,k:'',s:'',p:'',a:0,o:'',t:'',q:''};go()}
 else if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v;st[f]=f==='a'?+v||0:v;go()}
 else if(b.dataset.k!==undefined&&b.parentNode.id==='cat'){st.k=b.dataset.k;st.s='';st.p='';st.o='';st.t='';st.q='';go()}
 else if(b.dataset.s!==undefined){st.s=b.dataset.s;go()}
 else if(b.id==='more'){lim+=48;draw()}
-else if(b.id==='back'){st.p='';go()}
+else if(b.id==='back'){st.p='';VS=null;go()}
+else if(b.dataset.pk){const c=b.dataset.pk,i=SEL.indexOf(c);if(i<0)SEL.push(c);else SEL.splice(i,1);saveSel();const on=i<0;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Selecionada':'＋ Selecionar para a cliente';b.closest('article').classList.toggle('on',on)}
+else if(b.id==='sw')location.href='https://wa.me/?text='+encodeURIComponent(secTxt()+selLink());
+else if(b.id==='sc')copy(selLink());
+else if(b.id==='sv'){VS=SEL.slice();go()}
+else if(b.id==='sz'){if(confirm('Limpar a seleção?')){SEL=[];saveSel();draw()}}
+else if(b.id==='ws')location.href='https://wa.me/?text='+encodeURIComponent(secTxt()+base()+'#'+hash());
 else if(b.id==='cp')copy(base()+'#'+hash());
 else if(b.dataset.c)copy(base()+'p/'+b.dataset.c+'.html')});
 $('q').addEventListener('input',()=>{lim=48;draw()});
 addEventListener('hashchange',()=>{read();lim=48;draw()});
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;read();draw()}).catch(()=>{$('grid').innerHTML='<p>Não foi possível carregar o catálogo.</p>'});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;SEL=SEL.filter(c=>D.some(x=>x.c===c));read();draw();bar()}).catch(()=>{$('grid').innerHTML='<p>Não foi possível carregar o catálogo.</p>'});
 }
 </script></body></html>
