@@ -50,7 +50,7 @@ html:not(.loja) .so{display:none}.xx{display:none!important}.loja .want{display:
 <header><h1>Preta Chic</h1><p>Acessórios originais com garantia de fábrica · Orlândia-SP</p>
 <div class="sex"><button id="bf" data-g="f">Feminino</button><button id="bm" data-g="m">Masculino</button></div></header>
 <nav><div class="row" id="cat"></div><div class="row" id="sub"></div><div class="row" id="fp"></div><div class="row" id="fc"></div><div class="row" id="fm"></div><div class="row" id="fq"></div></nav>
-<div class="tools"><input id="q" type="search" placeholder="Buscar por nome ou código"><span class="n" id="n"></span></div>
+<div class="tools"><input id="q" type="search" placeholder="Buscar por nome ou código"><button class="lnk so" id="sa">☑ Selecionar todas desta lista</button><span class="n" id="n"></span></div>
 <main id="grid"><p>Carregando o catálogo…</p></main>
 <footer>Rua 6, 577, Centro, Orlândia-SP · WhatsApp (16) 99359-7667<br>5% de desconto no Pix ou dinheiro · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)</footer>
 <div id="bar"><b id="bn"></b><button class="w" id="sf">Enviar fotos com preço</button><button class="c" id="sd">Baixar fotos</button><button class="z" id="sv">Ver seleção</button><button class="z" id="sz">Limpar</button></div><div id="toast"></div>
@@ -71,13 +71,13 @@ const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFrac
 const IM={},LD={};let D=[],st={g:'f',k:'',s:'',p:'',a:0,o:'',t:'',q:''},lim=48;
 const $=id=>document.getElementById(id);
 const LOJA=/[?&]loja/.test(location.search)||localStorage.getItem('pcLoja')==='1';if(/[?&]loja/.test(location.search))localStorage.setItem('pcLoja','1');if(LOJA)document.documentElement.classList.add('loja');
-let SEL=JSON.parse(localStorage.getItem('pcSel')||'[]'),VS=null;
+let CUR=[],OFF=0;let SEL=JSON.parse(localStorage.getItem('pcSel')||'[]'),VS=null;
 const saveSel=()=>{localStorage.setItem('pcSel',JSON.stringify(SEL));bar()};
 const selLink=()=>base()+'#sel-'+SEL.join('.');
-function bar(){$('bar').classList.toggle('on',LOJA&&SEL.length>0);$('bn').textContent=SEL.length+(SEL.length>1?' peças selecionadas':' peça selecionada')}
+function bar(){$('bar').classList.toggle('on',LOJA&&SEL.length>0);$('bn').textContent=SEL.length+(SEL.length>1?' peças selecionadas':' peça selecionada');if(OFF>=SEL.length)OFF=0;$('sf').textContent=SEL.length>30?'Enviar fotos '+(OFF+1)+' a '+Math.min(OFF+30,SEL.length)+' de '+SEL.length:'Enviar fotos com preço'}
 async function blobs(cs){return Promise.all(cs.map(c=>fetch('c/'+encodeURIComponent(c)+'.jpg').then(r=>r.blob()).then(b=>new File([b],'preta-chic-'+c+'.jpg',{type:'image/jpeg'}))))}
 function legenda(cs){return cs.map(c=>{const x=D.find(y=>y.c===c);return x?'*'+x.d+'*\nCód. '+x.c+' · '+brl(x.p)+' (Pix '+brl(x.x)+')':''}).join('\n\n')}
-async function share(cs){if(!cs.length)return;toast('Preparando fotos…');try{const f=await blobs(cs);if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f,text:legenda(cs)});return}down(f);toast('Fotos baixadas. Anexe no WhatsApp.')}catch(e){if(e.name!=='AbortError')toast('Não consegui enviar. Use Baixar fotos.')}}
+async function share(cs){if(!cs.length)return;toast('Preparando fotos…');try{const f=await blobs(cs);if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f,text:legenda(cs)});return true}down(f);toast('Fotos baixadas. Anexe no WhatsApp.');return true}catch(e){if(e.name!=='AbortError')toast('Não consegui enviar. Use Baixar fotos.');return false}}
 function down(f){f.forEach((x,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;document.body.appendChild(a);a.click();a.remove()},i*400))}
 async function copyImg(c){try{const b=await (await fetch('c/'+encodeURIComponent(c)+'.jpg')).blob();const bm=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);const png=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);toast('Foto copiada. Cole (Ctrl+V) na conversa.')}catch(e){toast('Não deu para copiar. Use Enviar foto.')}}
 function secTxt(){return 'Separei estas opções para você na Preta Chic 💛\n'}
@@ -109,7 +109,7 @@ ch('fc','Cor',COR.filter(c=>B.some(x=>c[2].test(tx(x))&&okA(x)&&okM(x))),'o',st.
 ch('fq','Máquina',st.k==='relogios'?MQ.filter(c=>B.some(x=>c[2](x)&&okA(x)&&okC(x)&&okM(x))):[],'q',st.q,'Todas');
 ch('fm','Material',MAT.filter(c=>B.some(x=>c[2].test(tx(x))&&okA(x)&&okC(x))),'t',st.t,'Todos');
 let L=B.filter(x=>okA(x)&&okC(x)&&okM(x)&&okQ(x)&&(!q||slug(x.d+' '+x.c+' '+x.m).includes(q))).sort((a,b)=>st.a?a.p-b.p:0);
-$('n').textContent=L.length+' peças';
+CUR=L.map(x=>x.c);$('sa').textContent=CUR.length&&CUR.every(c=>SEL.includes(c))?'☐ Desmarcar todas desta lista':'☑ Selecionar todas desta lista ('+L.length+')';$('n').textContent=L.length+' peças';
 $('grid').innerHTML=L.slice(0,lim).map(x=>card(x)).join('')+(L.length>lim?'<button class="lnk more" id="more">Ver mais peças</button>':'')+(L.length?'':'<p>Nenhuma peça encontrada.</p>');imgs();
 }
 function imgs(){for(const im of document.querySelectorAll('img[data-i]')){const c=im.dataset.i;if(IM[c]){im.src=IM[c];im.removeAttribute('data-i');continue}const x=D.find(y=>y.c===c);if(!x||LD[x.f])continue;LD[x.f]=fetch(x.f).then(r=>r.json()).then(m=>{Object.assign(IM,m);imgs()}).catch(()=>{LD[x.f]=0})}}
@@ -122,14 +122,15 @@ else if(b.dataset.s!==undefined){st.s=b.dataset.s;go()}
 else if(b.id==='more'){lim+=48;draw()}
 else if(b.id==='back'){st.p='';VS=null;go()}
 else if(b.dataset.pk){const c=b.dataset.pk,i=SEL.indexOf(c);if(i<0)SEL.push(c);else SEL.splice(i,1);saveSel();const on=i<0;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Selecionada':'＋ Selecionar para a cliente';b.closest('article').classList.toggle('on',on)}
-else if(b.id==='sf')share(SEL.slice());
+else if(b.id==='sa'){if(!CUR.length)return;const all=CUR.every(c=>SEL.includes(c));if(all)SEL=SEL.filter(c=>!CUR.includes(c));else CUR.forEach(c=>{if(!SEL.includes(c))SEL.push(c)});saveSel();draw();toast(all?'Peças desmarcadas':CUR.length+' peças selecionadas')}
+else if(b.id==='sf'){if(OFF>=SEL.length)OFF=0;const ch=SEL.slice(OFF,OFF+30);share(ch).then(ok=>{if(ok){OFF+=30;if(OFF>=SEL.length)OFF=0;bar()}})}
 else if(b.id==='sd')blobs(SEL.slice()).then(down);
 else if(b.dataset.sh)share([b.dataset.sh]);
 else if(b.dataset.cf)copyImg(b.dataset.cf);
 else if(b.id==='sw')location.href='https://wa.me/?text='+encodeURIComponent(secTxt()+selLink());
 else if(b.id==='sc')copy(selLink());
 else if(b.id==='sv'){VS=SEL.slice();go()}
-else if(b.id==='sz'){if(confirm('Limpar a seleção?')){SEL=[];saveSel();draw()}}
+else if(b.id==='sz'){if(confirm('Limpar a seleção?')){SEL=[];OFF=0;saveSel();draw()}}
 else if(b.id==='ws')location.href='https://wa.me/?text='+encodeURIComponent(secTxt()+base()+'#'+hash());
 else if(b.id==='cp')copy(base()+'#'+hash());
 else if(b.dataset.c)copy(base()+'p/'+b.dataset.c+'.html')});
