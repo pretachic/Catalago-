@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preta Chic · Pagamento via Pix</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f2ee;color:#1a1a1a}
+  header{background:#141414;color:#fff;text-align:center;padding:20px 16px;font-size:22px;font-weight:700}
+  main{max-width:440px;margin:0 auto;padding:20px 16px 40px}
+  .card{background:#fff;border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .valor{font-size:40px;font-weight:800;margin:4px 0}
+  .peca{color:#555;font-size:16px;margin-bottom:14px}
+  .dados{font-size:17px;line-height:1.6;margin:14px 0}
+  .dados b{font-size:19px}
+  button{display:block;width:100%;border:0;border-radius:12px;padding:18px;font-size:20px;font-weight:700;margin:12px 0;cursor:pointer}
+  .principal{background:#1a7f4b;color:#fff}
+  .secundario{background:#ece9e3;color:#1a1a1a}
+  .ok{color:#1a7f4b;font-weight:700;min-height:24px;font-size:17px}
+  .dica{color:#666;font-size:15px;line-height:1.5;margin-top:16px}
+  #qr img,#qr canvas{margin:8px auto}
+</style>
+</head>
+<body>
+<header>Preta Chic · Pagamento via Pix</header>
+<main>
+  <div class="card">
+    <div class="valor" id="valor"></div>
+    <div class="peca" id="peca"></div>
+    <button class="principal" id="btnCodigo">📋 Copiar código Pix (copia e cola)</button>
+    <button class="secundario" id="btnChave">Copiar só a chave Pix (CNPJ)</button>
+    <div class="ok" id="ok"></div>
+    <div class="dados">
+      Chave Pix (CNPJ): <b>14.605.417/0001-92</b><br>
+      Recebedor: <b>Mariana Carolina Pollo Ltda</b><br>
+      Loja: Preta Chic · Orlândia-SP
+    </div>
+    <div class="dica">No app do seu banco, escolha <b>Pix copia e cola</b> e cole o código. Confira se o recebedor é <b>Mariana Carolina Pollo Ltda</b> antes de confirmar.<br>Depois, é só mandar o comprovante no WhatsApp da loja. 💛</div>
+  </div>
+</main>
+<script>
+const CHAVE = "14605417000192";
+function f(id, v){ return id + String(v.length).padStart(2,"0") + v; }
+function crc16(s){ let c=0xFFFF; for(const ch of new TextEncoder().encode(s)){ c^=ch<<8; for(let i=0;i<8;i++){ c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } } return c.toString(16).toUpperCase().padStart(4,"0"); }
+function brcode(valor){
+  let p=f("00","01")+f("26",f("00","br.gov.bcb.pix")+f("01",CHAVE))+f("52","0000")+f("53","986");
+  if(valor>0) p+=f("54",valor.toFixed(2));
+  p+=f("58","BR")+f("59","MARIANA CAROLINA POLLO")+f("60","ORLANDIA")+f("62",f("05","***"))+"6304";
+  return p+crc16(p);
+}
+const q=new URLSearchParams(location.search);
+const valor=parseFloat((q.get("v")||"0").replace(",", "."))||0;
+const peca=q.get("p")||"";
+document.getElementById("valor").textContent = valor>0 ? "R$ "+valor.toLocaleString("pt-BR",{minimumFractionDigits:2}) : "Pix Preta Chic";
+document.getElementById("peca").textContent = peca;
+const codigo=brcode(valor);
+async function copiar(txt,msg){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  document.getElementById("ok").textContent=msg;
+}
+document.getElementById("btnCodigo").onclick=()=>copiar(codigo,"✅ Código copiado! Agora cole no app do banco.");
+document.getElementById("btnChave").onclick=()=>copiar(CHAVE,"✅ Chave copiada! Agora cole no app do banco.");
+</script>
+</body>
+</html>
