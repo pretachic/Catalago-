@@ -53,7 +53,7 @@ html:not(.loja) .so{display:none}.xx{display:none!important}.loja .want{display:
 <div class="tools"><input id="q" type="search" placeholder="Buscar por nome ou código"><button class="lnk so" id="sa">☑ Selecionar todas desta lista</button><span class="n" id="n"></span></div>
 <main id="grid"><p>Carregando o catálogo…</p></main>
 <footer>Rua 6, 577, Centro, Orlândia-SP · WhatsApp (16) 99359-7667 · <a href="?loja" style="color:inherit">Área da loja</a><br>5% de desconto no Pix ou dinheiro · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)</footer>
-<div id="bar"><b id="bn"></b><button class="w" id="sf">Enviar todas juntas</button><button class="c" id="rs">💰 Copiar total e pagamento</button><button class="w" id="rw">Enviar total pelo WhatsApp</button><button class="w" id="s1" hidden>Enviar uma por uma</button><button class="c" id="sd">Baixar fotos</button><button class="z" id="sv">Ver seleção</button><button class="z" id="sz">Limpar</button></div><div id="toast"></div>
+<div id="bar"><b id="bn"></b><button class="w" id="sf">Enviar todas juntas</button><button class="c" id="np">🎁 Enviar sem preço</button><button class="c" id="rs">💰 Copiar total e pagamento</button><button class="w" id="rw">Enviar total pelo WhatsApp</button><button class="w" id="s1" hidden>Enviar uma por uma</button><button class="c" id="sd">Baixar fotos</button><button class="z" id="sv">Ver seleção</button><button class="z" id="sz">Limpar</button></div><div id="toast"></div>
 <script>
 {
 const PAGE='https://pretachic.github.io/Catalago-/';
@@ -77,6 +77,8 @@ let CUR=[],OFF=0;let SEL=JSON.parse(localStorage.getItem('pcSel')||'[]'),VS=null
 const saveSel=()=>{localStorage.setItem('pcSel',JSON.stringify(SEL));bar()};
 const selLink=()=>base()+'#sel-'+SEL.join('.');
 function bar(){$('bar').classList.toggle('on',LOJA&&SEL.length>0);const tt=SEL.map(c=>D.find(y=>y.c===c)).filter(Boolean).reduce((a,x)=>a+x.p,0);$('bn').textContent=SEL.length+(SEL.length>1?' peças':' peça')+' · Total '+brl(tt)+' · Pix '+brl(Math.round(tt*95)/100);if(ONE>=SEL.length)ONE=0;$('s1').textContent='Enviar uma por uma ('+(ONE+1)+' de '+SEL.length+')';if(OFF>=SEL.length)OFF=0;$('sf').textContent=SEL.length>30?'Enviar fotos '+(OFF+1)+' a '+Math.min(OFF+30,SEL.length)+' de '+SEL.length:'Enviar todas juntas'}
+async function semPreco(c){const x=D.find(y=>y.c===c);const bm=await createImageBitmap(await (await fetch('img/'+encodeURIComponent(c)+'.jpg')).blob());const W=1080,ph=1080-150,cv=document.createElement('canvas');cv.width=cv.height=W;const g=cv.getContext('2d');g.fillStyle='#f2f0ec';g.fillRect(0,0,W,W);const fit=Math.min(W/bm.width,ph/bm.height),cov=Math.max(W/bm.width,ph/bm.height),k=Math.min(cov,fit*1.5),w=bm.width*k,h=bm.height*k;g.save();g.beginPath();g.rect(0,0,W,ph);g.clip();g.drawImage(bm,(W-w)/2,(ph-h)/2,w,h);g.restore();g.fillStyle='#fff';g.fillRect(0,ph,W,150);g.fillStyle='#1e1e1e';g.textAlign='center';let f=34;g.font='700 '+f+'px DejaVu Sans,Arial,sans-serif';let t=x?x.d:'';while(g.measureText(t).width>W-70&&f>22){f-=2;g.font='700 '+f+'px DejaVu Sans,Arial,sans-serif'}g.fillText(t,W/2,ph+62);g.fillStyle='#888';g.font='26px DejaVu Sans,Arial,sans-serif';g.fillText('Preta Chic · cód. '+c,W/2,ph+110);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));return new File([b],'preta-chic-'+c+'.jpg',{type:'image/jpeg'})}
+async function shareSem(cs){if(!cs.length)return;toast('Preparando fotos sem preço…');try{const f=await Promise.all(cs.slice(0,30).map(semPreco));if(navigator.canShare&&navigator.canShare({files:f})){await navigator.share({files:f});return}down(f);toast('Fotos baixadas. Anexe no WhatsApp.')}catch(e){if(e.name!=='AbortError')toast('Não consegui preparar as fotos.')}}
 async function blobs(cs){return Promise.all(cs.map(c=>fetch('c/'+encodeURIComponent(c)+'.jpg').then(r=>r.blob()).then(b=>new File([b],'preta-chic-'+c+'.jpg',{type:'image/jpeg'}))))}
 function legenda(cs){return cs.map(c=>{const x=D.find(y=>y.c===c);return x?cap(x):''}).join('\n\n')}
 const cap=x=>'*'+x.d+'*\nCód. '+x.c+' · '+brl(x.p)+' (Pix '+brl(x.x)+')\n👉 Eu quero este: '+base()+'q/'+x.c+'/';
@@ -133,6 +135,7 @@ else if(b.id==='sa'){if(!CUR.length)return;const all=CUR.every(c=>SEL.includes(c
 else if(b.id==='sf'){if(OFF>=SEL.length)OFF=0;const ch=SEL.slice(OFF,OFF+30);share(ch).then(ok=>{if(ok){OFF+=30;if(OFF>=SEL.length)OFF=0;bar()}})}
 else if(b.id==='s1'){if(ONE>=SEL.length)ONE=0;share([SEL[ONE]]).then(ok=>{if(ok){ONE++;if(ONE>=SEL.length){ONE=0;toast('Todas as fotos enviadas ✓')}bar()}})}
 else if(b.dataset.cl){const x=D.find(y=>y.c===b.dataset.cl);if(x)navigator.clipboard.writeText(cap(x)).then(()=>toast('Legenda copiada. Cole embaixo da foto.'),()=>prompt0(cap(x)))}
+else if(b.id==='np')shareSem(SEL.slice(0,30));
 else if(b.id==='rs')navigator.clipboard.writeText(resumo()).then(()=>toast('Resumo copiado. Cole na conversa.'),()=>prompt0(resumo()));
 else if(b.id==='rw')location.href='https://wa.me/?text='+encodeURIComponent(resumo());
 else if(b.id==='sd')blobs(SEL.slice()).then(down);
