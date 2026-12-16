@@ -88,6 +88,7 @@ function down(f){f.forEach((x,i)=>setTimeout(()=>{const a=document.createElement
 async function copyImg(c){try{const b=await (await fetch('c/'+encodeURIComponent(c)+'.jpg')).blob();const bm=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=bm.width;cv.height=bm.height;cv.getContext('2d').drawImage(bm,0,0);const png=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);toast('Foto copiada. Cole (Ctrl+V) na conversa.')}catch(e){toast('Não deu para copiar. Use Enviar foto.')}}
 function resumo(){const L=SEL.map(c=>D.find(y=>y.c===c)).filter(Boolean);const t=Math.round(L.reduce((a,x)=>a+x.p,0)*100)/100,px=Math.round(t*95)/100,n=Math.max(1,Math.min(6,Math.floor(t/50)));
 return 'Separei '+(L.length>1?'suas peças':'sua peça')+' 💛\n\n'+L.map(x=>'• '+x.d+' (cód. '+x.c+'): '+brl(x.p)).join('\n')+'\n\n*Total: '+brl(t)+'*\n\n💚 Pix ou dinheiro (5% de desconto): *'+brl(px)+'*\n💳 Na loja: até 10x de '+brl(t/10)+' sem juros\n🔗 Link de pagamento: até '+n+'x de '+brl(t/n)+' sem juros\n🚚 Entrega grátis em Orlândia (compras a partir de R$ 50)\n\nPara pagar no Pix: '+base()+'pix.html?v='+px.toFixed(2)+'&p='+encodeURIComponent(L.map(x=>x.c).join(', '))}
+function clr(){if(SEL.length){SEL=[];OFF=0;ONE=0;saveSel()}}
 function secTxt(){return 'Separei estas opções para você na Preta Chic 💛\n'}
 const okG=x=>x.g==='Unissex'||(st.g==='f'?x.g==='Feminino':x.g==='Masculino');
 const base=()=>PAGE||location.href.split('#')[0];
@@ -124,10 +125,10 @@ $('grid').innerHTML=L.slice(0,lim).map(x=>card(x)).join('')+(L.length>lim?'<butt
 function imgs(){for(const im of document.querySelectorAll('img[data-i]')){const c=im.dataset.i;if(IM[c]){im.src=IM[c];im.removeAttribute('data-i');continue}const x=D.find(y=>y.c===c);if(!x||LD[x.f])continue;LD[x.f]=fetch(x.f).then(r=>r.json()).then(m=>{Object.assign(IM,m);imgs()}).catch(()=>{LD[x.f]=0})}}
 function go(){const h='#'+hash();if(location.hash!==h)history.replaceState(null,'',h);lim=48;draw();scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.g){VS=null;st={g:b.dataset.g,k:'',s:'',p:'',a:0,o:'',t:'',q:''};go()}
-else if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v;st[f]=f==='a'?+v||0:v;go()}
-else if(b.dataset.k!==undefined&&b.parentNode.id==='cat'){st.k=b.dataset.k;st.s='';st.p='';st.o='';st.t='';st.q='';st.b='';go()}
-else if(b.dataset.s!==undefined){st.s=b.dataset.s;go()}
+if(b.dataset.g){clr();VS=null;st={g:b.dataset.g,k:'',s:'',p:'',a:0,o:'',t:'',q:''};go()}
+else if(b.dataset.f){clr();const f=b.dataset.f,v=b.dataset.v;st[f]=f==='a'?+v||0:v;go()}
+else if(b.dataset.k!==undefined&&b.parentNode.id==='cat'){clr();st.k=b.dataset.k;st.s='';st.p='';st.o='';st.t='';st.q='';st.b='';go()}
+else if(b.dataset.s!==undefined){clr();st.s=b.dataset.s;go()}
 else if(b.id==='more'){lim+=48;draw()}
 else if(b.id==='back'){st.p='';VS=null;go()}
 else if(b.dataset.pk){const c=b.dataset.pk,i=SEL.indexOf(c);if(i<0)SEL.push(c);else SEL.splice(i,1);saveSel();const on=i<0;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Selecionada':'＋ Selecionar para a cliente';b.closest('article').classList.toggle('on',on)}
