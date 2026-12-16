@@ -58,7 +58,7 @@ html:not(.loja) .so{display:none}.xx{display:none!important}.loja .want{display:
 {
 const PAGE='https://pretachic.github.io/Catalago-/';
 const WA='5516993597667';
-const CATS=[['conjuntos','Conjuntos'],['brincos','Brincos'],['colares','Colares'],['pulseiras','Pulseiras'],['aneis','Anéis'],['relogios','Relógios'],['perfumes','Perfumes'],['oculos','Óculos'],['cosmeticos','Cosméticos'],['difusores','Difusores'],['presentes','Canetas Swarovski'],['acessorios','Cabelo']];
+const CATS=[['conjuntos','Conjuntos'],['infantil','Presentes infantis'],['brincos','Brincos'],['colares','Colares'],['pulseiras','Pulseiras'],['aneis','Anéis'],['relogios','Relógios'],['perfumes','Perfumes'],['oculos','Óculos'],['cosmeticos','Cosméticos'],['difusores','Difusores'],['presentes','Canetas Swarovski'],['acessorios','Cabelo']];
 const PR=[50,100,150,200,300,500,1000,1500,2000];
 const COR=[['rosa','Rosa',/rosa|pink|rose/],['azul','Azul',/azul|safira|turquesa|agua-marinha|topazio/],['verde','Verde',/verde|esmeralda/],['vermelho','Vermelho',/vermelh|rubi|vinho|bordo/],['roxo','Roxo e lilás',/roxo|lilas|ametista|violeta|tanzanita/],['amarelo','Amarelo',/amarel/],['preto','Preto',/pret|negro/],['branco','Branco e pérola',/branc|madreperola|perola/],['prata','Prata',/prata|prateado|rodio branco/],['dourado','Dourado',/dourad|ouro/],['cristal','Cristal',/cristal|zirconia|transparente/],['marrom','Marrom',/marrom|tartaruga|havana|caramelo/]];
 const MAT=[['prata925','Prata 925',/prata 925|prata de lei/],['rodio','Prata com ródio branco',/rodio branco/],['ouro','Prata com banho de ouro',/banho de ouro/],['semijoia','Semijoia',/semijoia/],['pedras','Pedras naturais',/natural|pedras/],['aco','Aço',/(^|[^a-z])aco/],['couro','Couro',/couro/],['silicone','Silicone',/silicone/],['malha','Malha / mesh',/mesh|malha/],['ceramica','Cerâmica',/ceramica/],['nylon','Nylon',/nylon/]];
@@ -106,13 +106,13 @@ function card(x,one){const on=SEL.includes(x.c);return '<article'+(one?' class="
 function draw(){
 $('bf').setAttribute('aria-pressed',st.g==='f');$('bm').setAttribute('aria-pressed',st.g==='m');
 const G=D.filter(okG);
-$('cat').innerHTML='<button data-k="" aria-pressed="'+(!st.k&&!st.p)+'">Tudo</button>'+CATS.filter(c=>G.some(x=>x.k===c[0]||(c[0]==='conjuntos'&&x.j))).map(c=>'<button data-k="'+c[0]+'" aria-pressed="'+(st.k===c[0])+'">'+c[1]+'</button>').join('');
+$('cat').innerHTML='<button data-k="" aria-pressed="'+(!st.k&&!st.p)+'">Tudo</button>'+CATS.filter(c=>c[0]==='infantil'?D.some(x=>x.inf):G.some(x=>x.k===c[0]||(c[0]==='conjuntos'&&x.j))).map(c=>'<button data-k="'+c[0]+'" aria-pressed="'+(st.k===c[0])+'">'+c[1]+'</button>').join('');
 const subs=st.k==='colares'?SUBS.filter(s=>G.some(x=>x.k==='colares'&&x.s===s)):[];
 $('sub').innerHTML=subs.length?'<button data-s="" aria-pressed="'+!st.s+'">Todos os colares</button>'+subs.map(s=>'<button data-s="'+esc(s)+'" aria-pressed="'+(st.s===s)+'">'+esc(s)+'</button>').join(''):'';
 if(VS){$('n').textContent='';for(const id of ['cat','sub','fp','fc','fm','fq'])$(id).innerHTML='';const L=VS.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('grid').innerHTML='<h2 class="selh">Peças separadas para você · '+L.length+'</h2>'+L.map(x=>card(x)).join('')+'<button class="lnk more" id="back">Ver o catálogo completo</button>';imgs();return}
 if(st.p){const it=D.find(x=>x.c===st.p);$('n').textContent='';$('grid').innerHTML=it?card(it,1)+'<button class="lnk more" id="back">Ver todas as peças</button>':'<p>Peça não encontrada.</p>';imgs();return}
 const q=slug($('q').value.trim());
-const B=G.filter(x=>(!st.k||x.k===st.k||(st.k==='conjuntos'&&x.j))&&(!st.s||x.s===st.s));
+const B=(st.k==='infantil'?D.filter(x=>x.inf):G).filter(x=>(!st.k||st.k==='infantil'||x.k===st.k||(st.k==='conjuntos'&&x.j))&&(!st.s||x.s===st.s));
 const okC=x=>!st.o||COR.find(c=>c[0]===st.o)[2].test(tx(x)),okM=x=>!st.t||MAT.find(c=>c[0]===st.t)[2].test(tx(x)),okA=x=>!st.a||x.p<=st.a,okQ=x=>!st.q||x.k!=='relogios'||MQ.find(c=>c[0]===st.q)[2](x),okB=x=>!st.b||marca(x)===st.b,okN=x=>!st.n||orig(x)===st.n;
 const ch=(id,lab,list,key,cur,all)=>{$(id).innerHTML=list.length?'<span class="lb">'+lab+'</span><button data-f="'+key+'" data-v="" aria-pressed="'+!cur+'">'+all+'</button>'+list.map(v=>'<button data-f="'+key+'" data-v="'+v[0]+'" aria-pressed="'+(String(cur)===String(v[0]))+'">'+esc(v[1])+'</button>').join(''):''};
 ch('fp','Até',PR.filter(v=>B.some(x=>x.p<=v&&okC(x)&&okM(x))).map(v=>[v,'R$ '+v.toLocaleString('pt-BR')]),'a',st.a,'Qualquer preço');
