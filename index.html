@@ -125,8 +125,8 @@ const COLS=[
 ['ouro-rose','Ouro rosé',x=>['brincos','colares','pulseiras','aneis'].includes(x.k)&&/ouro rose|banho rose|rose gold/.test(tx(x)),kSub,kOk],
 ['swarovski','Swarovski',x=>/swarovski/.test(tx(x)),kSub,kOk],
 ['correntes','Correntes por tamanho',x=>x.k==='colares'&&(/corrente/.test(tx(x))||(!!CMS(x)&&!/pingente/.test(tx(x)))),L=>[...new Set(L.map(CMS).filter(Boolean))].sort().map(v=>[v,v+' cm']),(x,s)=>CMS(x)===s],
-['filhos','Colar de filhos',x=>/filh|menino|menina|casal/.test(tx(x))],
-['formatura','Anel de formatura',x=>/formatura/.test(tx(x))],
+['filhos','Colar de filhos',x=>!INF(x)&&/filh|menino|menina|casal/.test(tx(x))],
+['formatura','Formatura',x=>/formatura|capelo/.test(tx(x)),kSub,kOk],['autismo','Autismo',x=>/autis/.test(tx(x)),kSub,kOk],['vida','Pulseira da vida (estilo Pandora)',x=>x.k==='pulseiras'&&/\bvida\b|pandora|berloque/.test(tx(x))],['inf-menina','Pulseira infantil menina',x=>x.k==='pulseiras'&&INF(x)&&x.sx!=='menino'],['inf-menino','Pulseira infantil menino',x=>x.k==='pulseiras'&&INF(x)&&x.sx!=='menina'],['smartwatch','Pulseira para smartwatch',x=>x.k==='pulseiras'&&/smartwatch/.test(tx(x))],['ouro','Peças em ouro 18k',x=>/ouro 18|18k/.test(tx(x)),kSub,kOk],['personalizados','Personalizados (sob encomenda)',x=>!!x.enc||/sob encomenda/.test(tx(x)),kSub,kOk],
 ['aliancas','Alianças de ouro',x=>/alianca/.test(tx(x))&&!/meia alianca/.test(tx(x))],
 ['fio-oculos','Fios para óculos',x=>x.k!=='oculos'&&/(fio|cordao|corrente|cordinha).*oculos|segura oculos/.test(tx(x))],
 ['clutch','Clutch / carteira de festa',x=>/clutch|carteira de festa|bolsa de festa/.test(tx(x))]];
