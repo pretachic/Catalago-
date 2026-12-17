@@ -15,7 +15,7 @@ header p{margin:6px 0 18px;color:#e9dfe4;font-size:15px}
 .sex{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .sex button{font:700 17px Inter,sans-serif;padding:12px 26px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;min-height:48px;cursor:pointer}
 .sex button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--soft);padding:10px 16px}
+nav{position:static;z-index:2;background:var(--bg);border-bottom:1px solid var(--soft);padding:10px 16px}
 .row{display:flex;gap:8px;overflow-x:auto;max-width:1240px;margin:0 auto;padding-bottom:4px}
 .row button{flex:none;font:600 15px Inter,sans-serif;padding:9px 16px;border-radius:999px;border:1px solid var(--mut);background:var(--bg);color:var(--ink);min-height:44px;cursor:pointer}
 .row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -189,4 +189,4 @@ $('q').addEventListener('input',()=>{lim=48;draw()});
 addEventListener('hashchange',()=>{read();lim=48;draw()});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;SEL=SEL.filter(c=>D.some(x=>x.c===c));read();draw();bar()}).catch(()=>{$('grid').innerHTML='<p>Não foi possível carregar o catálogo.</p>'});
 }
-</script><script>document.getElementById("upd").onclick=function(){var u=new URL(location.href);u.searchParams.set("r",Date.now());location.replace(u.toString())}</script></body></html>
+</script><script>document.getElementById("upd").onclick=function(){var u=new URL(location.href);u.searchParams.set("r",Date.now());location.replace(u.toString())}</script><button id="topo" type="button" aria-label="Voltar ao topo" style="position:fixed;right:12px;bottom:120px;z-index:4;display:none;padding:12px 16px;border-radius:999px;border:0;background:#c2185b;color:#fff;font-weight:800;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer">⬆ Filtros</button><script>(function(){var t=document.getElementById("topo");t.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};addEventListener("scroll",function(){t.style.display=scrollY>700?"block":"none"},{passive:true})})()</script></body></html>
