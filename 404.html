@@ -2,7 +2,7 @@
 <p>Abrindo a página da Preta Chic…</p>
 <script>
 (function(){var B='/Catalago-/',p=location.pathname,q=location.search,h=location.hash;var l=p.toLowerCase();
-if(l.indexOf('pix')>=0){location.replace(B+'pix.html'+q);return}
+if(l.indexOf('pix')>=0){var tail=decodeURIComponent(p.slice(l.lastIndexOf('pix'))).replace(/^pix(\.html?)?/i,'');var v=(tail.match(/[\d][\d.,]*/)||[''])[0];var qq=q;if(v&&!/[?&]v=/.test(q))qq=(q?q+'&':'?')+'v='+encodeURIComponent(v);location.replace(B+'pix.html'+qq);return}
 var m=p.match(/\/p\/([A-Za-z0-9]+)/);if(m){location.replace(B+'#p'+m[1]);return}
 location.replace(B+q+h)})();
 </script><p><a href="/Catalago-/">Toque aqui se não abrir</a></p></body></html>
