@@ -84,6 +84,7 @@ select{border:1.5px solid #ddd;border-radius:999px;padding:9px 10px;font:inherit
 #zoom p{color:#fff;text-align:center;margin:0}
 #zoom button{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700}
 footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;line-height:1.5}
+.fim{text-align:center;margin:22px auto;color:#555;font-size:15px}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <div class="tools"><span id="und" class="und"></span><select id="ord" aria-label="Ordenar"><option value="n">Novidades</option><option value="a">Menor preço</option><option value="d">Maior preço</option></select></div>
 <button id="volta" type="button" hidden>← Voltar</button><div class="info" id="info"></div><button id="vertudo" type="button">Ver o catálogo completo</button>
 <div class="grid" id="grid"></div>
-<button class="more" id="more" hidden>Ver mais peças</button>
+<button class="more" id="more" type="button" hidden>Ver mais peças</button><div class="fim" id="fim" hidden>Você viu todas as peças 💛</div>
 </div>
 <button type="button" class="dbtn" data-datas="1">📅 Quer que a gente avise quem te ama nas suas datas especiais? Toque aqui</button>
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
@@ -242,10 +243,10 @@ $('qtds').innerHTML=QOP.filter(q=>!q[0]||q[0]===st.n||C.some(x=>!x.enc&&(x.qt||1
 $('cores').innerHTML='<button class="chip" data-o="" aria-pressed="'+!st.o.length+'">Todas</button>'+COR.filter(c=>st.o.includes(c[0])||C.some(x=>okM(x)&&okA(x)&&CO(x,c[0]))).map(c=>'<button class="chip" data-o="'+c[0]+'" aria-pressed="'+st.o.includes(c[0])+'"><span class="dot" style="background:'+c[2]+'"></span>'+c[1]+'</button>').join('');
 $('und').textContent=undl()}
 function list(){let L=list0();const seen=new Set();return L.filter(x=>{const G=grp(x);if(!G)return true;const k=GK(x);if(seen.has(k))return false;seen.add(k);return true})}
-function list0(){let L=D.filter(x=>(!st.sel||st.sel.includes(x.c))&&okG(x)&&(st.sel||!st.k||CK(x,st.k))&&okS(x)&&(!st.t||TF(x)===st.t)&&okM(x)&&okA(x)&&okO(x)&&okQ(x));if(st.ord==='a')L.sort((a,b)=>a.p-b.p);else if(st.ord==='d')L.sort((a,b)=>b.p-a.p);else L=L.map((x,i)=>[x,i]).sort((a,b)=>(b[0].dt||0)-(a[0].dt||0)||b[1]-a[1]).map(a=>a[0]);return L}
+function list0(){if(st.sel){const seen=new Set();return st.sel.map(c=>D.find(x=>x.c===c)||D.find(x=>Array.isArray(x.jc)&&x.jc.includes(c))).filter(x=>x&&!seen.has(x.c)&&seen.add(x.c))}let L=D.filter(x=>(!st.sel||st.sel.includes(x.c))&&okG(x)&&(st.sel||!st.k||CK(x,st.k))&&okS(x)&&(!st.t||TF(x)===st.t)&&okM(x)&&okA(x)&&okO(x)&&okQ(x));if(st.ord==='a')L.sort((a,b)=>a.p-b.p);else if(st.ord==='d')L.sort((a,b)=>b.p-a.p);else L=L.map((x,i)=>[x,i]).sort((a,b)=>(b[0].dt||0)-(a[0].dt||0)||b[1]-a[1]).map(a=>a[0]);return L}
 function bodyOf(x){const lk=LIKE.includes(x.c);return '<div class="bd"><h3>'+esc(x.d)+'</h3><div class="cod">Cód. '+esc(x.rf||x.c.replace(/[a-z]$/,''))+'</div><div class="pr">'+brl(x.p)+'</div>'+(x.enc?'<div class="enc">Sob encomenda'+(x.pz&&/\d+ dias/.test(x.pz)?' · '+x.pz.match(/\d+ dias/)[0]:'')+'</div>':'<div class="px">'+brl(PXV(x))+' no Pix</div>')+(!x.enc&&x.qt?'<div class="stk">📦 '+(x.qt===1?'Peça única: 1 disponível':x.qt+' unidades disponíveis')+'</div>':'')+(QMX(x)>1?'<div class="qty">Quantidade <button type="button" data-qd="'+x.c+'" data-qv="-1" aria-label="Menos">−</button><b>'+qn(x)+'</b><button type="button" data-qd="'+x.c+'" data-qv="1" aria-label="Mais">+</button></div>':'')+'<div class="bt"><a class="want" href="'+wa(msg1(x))+'" target="_blank" rel="noopener">💬 Quero esta</a><button class="like" data-l="'+x.c+'" aria-pressed="'+lk+'" title="Carrinho do desejo">'+(lk?'🛒 ✓ No carrinho do desejo':'🛒 Carrinho do desejo')+'</button></div></div>'}
 const MORD=x=>/ouro/.test(slug(x.m||''))?2:/rodio/.test(slug(x.m||''))?1:0;const MNM=x=>['Prata 925','Ródio branco','Banho de ouro'][MORD(x)];
-const GK=x=>PZ(x)?slug(x.d.split(' – ').filter(s=>!/prata 925|banho|c[oó]d\.|foto do mesmo|^\(/i.test(s)).join(' ')):'';let GRP=null;const grp=x=>{if(!GRP){GRP={};D.forEach(y=>{const k=GK(y);if(k)(GRP[k]=GRP[k]||[]).push(y)});Object.values(GRP).forEach(a=>a.sort((a,b)=>MORD(a)-MORD(b)))}const k=GK(x);return k&&GRP[k].length>1?GRP[k]:null};
+const GK=x=>PZ(x)?slug(x.d.split(' – ').filter(s=>!/prata 925|banho|c[oó]d\.|foto do mesmo|^\(/i.test(s)).join(' ')):'';let GRP=null;let LAST=null;const grp=x=>{if(!GRP){GRP={};D.forEach(y=>{const k=GK(y);if(k)(GRP[k]=GRP[k]||[]).push(y)});Object.values(GRP).forEach(a=>a.sort((a,b)=>MORD(a)-MORD(b)))}const k=GK(x);return k&&GRP[k].length>1?GRP[k]:null};
 function card(x){const G=grp(x);if(!G){const lk=LIKE.includes(x.c);return '<div class="p"><img loading="lazy" src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" data-z="'+x.c+'" alt="'+esc(x.d)+'">'+bodyOf(x)+'</div>'}
  return '<div class="p" data-grp="'+G.map(y=>y.c).join('.')+'"><div class="car">'+G.map(y=>'<div class="sl"><img loading="lazy" src="t/'+y.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+y.c+'.jpg\'" data-z="'+y.c+'" alt="'+esc(y.d)+'"><span class="cap">'+MNM(y)+' · '+brl(y.p)+'</span></div>').join('')+'</div><div class="fin">'+G.map((y,i)=>'<button type="button" data-fin="'+i+'" aria-pressed="'+(i===0)+'">'+MNM(y)+'</button>').join('')+'</div><div class="swh">⇆ Arraste a foto para ver os outros banhos</div><div class="bdw">'+bodyOf(G[0])+'</div></div>'}
 function finSet(pc,i){const G=pc.dataset.grp.split('.').map(c=>D.find(z=>z.c===c));i=Math.max(0,Math.min(i,G.length-1));if(pc._i===i)return;pc._i=i;pc.querySelectorAll('.fin button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));pc.querySelector('.bdw').innerHTML=bodyOf(G[i])}
@@ -257,7 +258,7 @@ FD.sort((a,b)=>AZ(a[0][1],b[0][1]));$('volta').hidden=!(st.k&&(st.s.length||st.a
 $('grid').className=FD.length?'fold':'grid';
 if(FD.length){$('grid').innerHTML='<button class="fc all" data-fs="*"><img loading="lazy" src="t/'+L[0].c+'.jpg" alt=""><b>Todas as fotos</b><small>'+L.length+' peças</small></button>'+FD.map(([e,P])=>'<button class="fc" data-fs="'+e[0]+'"><img loading="lazy" src="t/'+P[0].c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+P[0].c+'.jpg\'" alt=""><b>'+esc(e[1])+'</b><small>'+P.length+(P.length===1?' peça':' peças')+'</small></button>').join('');$('more').hidden=true;if(location.hash!==hash())history.replaceState(null,'',hash());bar();return}
 $('grid').innerHTML=L.length?L.slice(0,lim).map(card).join(''):'<div class="empty">Poxa, não encontrei peças com essas escolhas 😕<br>Tente outra faixa de preço ou outra cor,<br>ou <a href="'+wa('Oi! Estou procurando '+(st.k?nm:'uma peça')+' e não achei no catálogo. Pode me ajudar?')+'" target="_blank" rel="noopener">fale com a gente no WhatsApp</a> que a gente procura pra você!</div>';
-$('more').hidden=L.length<=lim;if(location.hash!==hash())history.replaceState(null,'',hash());bar()}
+$('more').hidden=L.length<=lim;$('fim').hidden=!(L.length>40&&L.length<=lim);LAST=L;if(location.hash!==hash())history.replaceState(null,'',hash());bar()}
 function bar(){const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('bar').style.display=S.length?'block':'none';$('fab').style.display=S.length?'none':'block';if(!S.length)return;const tot=S.reduce((a,x)=>a+x.p*qn(x),0),pix=S.reduce((a,x)=>a+PXV(x)*qn(x),0),nq=S.reduce((a,x)=>a+qn(x),0);
 $('bt').innerHTML='<b>🛒 Carrinho do desejo: '+nq+(nq===1?' peça':' peças')+'</b> · Total '+brl(tot)+' · Pix '+brl(pix);
 $('bsend').href=wa('Oi! Montei meu carrinho do desejo no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+(qn(x)>1?qn(x)+' × '+brl(x.p)+' = '+brl(x.p*qn(x)):brl(x.p))+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')\nAinda estão disponíveis?')}
@@ -278,7 +279,7 @@ else if(d.z){const x=D.find(y=>y.c===d.z);const z=$('zoom');z.querySelector('img
 else if(d.datas){$('datas').style.display='flex'}
 else if(b.id==='volta'){if(history.state&&history.state.f)history.back();else if(st.t||st.all2){st.t='';st.all2=false;lim=40;draw();scrollTo(0,FY2)}else{st.s=[];st.all=false;lim=40;draw();scrollTo(0,FY)}}
 else if(b.id==='vertudo'){st.sel=null;st.k='';draw();scrollTo(0,0)}
-else if(b.id==='more'){lim+=40;draw()}
+else if(b.id==='more'){const L=LAST||list(),a=lim;lim+=40;$('grid').insertAdjacentHTML('beforeend',L.slice(a,lim).map(card).join(''));$('more').hidden=L.length<=lim;$('fim').hidden=L.length>lim;const n=$('grid').children[a];if(n)n.scrollIntoView({behavior:'smooth',block:'start'})}
 else if(b.id==='bclr'){LIKE=[];localStorage.setItem('pcLike','[]');draw()}
 else if(b.closest('#zoom')){$('zoom').style.display='none'}});
 let WT='',WG=true;function wlinks(){const S=SELLERS.filter(x=>x[1]);const k=WT.lastIndexOf('\n');const t=WG&&k>0?WT.slice(0,k)+gtx()+WT.slice(k):WT;$('wl').innerHTML=S.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/'+x[1]+'?text='+encodeURIComponent(t)+'">💬 '+(S.length>1?'Falar com a '+x[0]:'Enviar no WhatsApp')+'</a>').join('');$('wt').textContent=S.length>1?'Com quem você quer falar? 😊':''}
