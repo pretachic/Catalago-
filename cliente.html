@@ -25,6 +25,10 @@ header p{margin:6px 0 0;line-height:1.4;opacity:.95}
 @keyframes pulse{50%{opacity:.6}}
 .und{flex:1;font-size:.85em;color:var(--soft);align-self:center}
 #subs .chip,#mats .chip{padding:8px 13px}
+#who{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+#who .in{background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:100%;max-width:520px;text-align:center}
+#who a{display:block;margin:10px 0;padding:14px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;font-size:1.05em}
+#who button{border:0;background:none;color:var(--soft);font:inherit;margin-top:4px;padding:8px}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#333;color:#fff;border-radius:12px;padding:10px 16px;z-index:30;font-size:.9em;max-width:90%;display:none}
 .lab{font-size:.82em;color:var(--soft);margin:8px 2px 0;font-weight:600}
 .chip{flex:0 0 auto;border:1.5px solid #ddd;background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:.92em;cursor:pointer;white-space:nowrap}
@@ -92,10 +96,11 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
 <div id="toast"></div>
+<div id="who"><div class="in"><b>Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
 <div id="bar"><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
 <div id="zoom"><img alt=""><p></p><div><a class="want" style="border-radius:999px;padding:11px 18px;color:#fff;text-decoration:none;font-weight:700" target="_blank" rel="noopener">💬 Quero esta</a> <button type="button">Fechar</button></div></div>
 <script>
-const WA='5516993597667',BASE='https://pretachic.github.io/Catalago-/';
+const WA='5516993597667',SELLERS=[['Mari','5516993597667'],['Amanda',''],['Carol','']],BASE='https://pretachic.github.io/Catalago-/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -217,6 +222,8 @@ else if(d.z){const x=D.find(y=>y.c===d.z);const z=$('zoom');z.querySelector('img
 else if(b.id==='more'){lim+=40;draw()}
 else if(b.id==='bclr'){LIKE=[];localStorage.setItem('pcLike','[]');draw()}
 else if(b.closest('#zoom')){$('zoom').style.display='none'}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||a.closest('#who'))return;const S=SELLERS.filter(x=>x[1]);if(S.length<2)return;e.preventDefault();e.stopPropagation();const t=new URL(a.href).searchParams.get('text')||'';$('wl').innerHTML=S.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/'+x[1]+'?text='+encodeURIComponent(t)+'">💬 Falar com a '+x[0]+'</a>').join('');$('who').style.display='flex'},true);
+$('who').addEventListener('click',e=>{if(e.target.id==='who'||e.target.id==='wx'||e.target.closest('#wl a'))$('who').style.display='none'});
 $('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('zoom').style.display='none'});
 const toast=(t,ms)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||3500)};
 const setQ=v=>{st.q=v.trim().normalize('NFC');PQ=parseQ(st.q);if(PQ.k.size&&st.k&&!PQ.k.has(st.k)){st.k='';st.s=[]}lim=40;draw()};
