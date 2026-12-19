@@ -17,6 +17,8 @@ header p{margin:6px 0 0;line-height:1.4;opacity:.95}
 .wrap{max-width:1100px;margin:0 auto;padding:0 12px}
 .hello{background:#fff;border-radius:18px;margin:-14px 0 10px;position:relative;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);line-height:1.45}
 .hello b{color:var(--acc)}
+body.sel .sticky,body.sel #gen,body.sel #subw,body.sel .lab,body.sel #mats,body.sel #prices,body.sel #cores,body.sel .tools{display:none!important}
+#vertudo{display:none;margin:4px auto 12px;border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700}body.sel #vertudo{display:block}
 .sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid #eee}
 .row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
@@ -29,6 +31,13 @@ header p{margin:6px 0 0;line-height:1.4;opacity:.95}
 #who .in{background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 26px;width:100%;max-width:520px;text-align:center}
 #who a{display:block;margin:10px 0;padding:14px;border-radius:999px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;font-size:1.05em}
 #who button{border:0;background:none;color:var(--soft);font:inherit;margin-top:4px;padding:8px}
+#datas{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:flex-end;justify-content:center}
+#datas .in{background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;box-sizing:border-box}
+#datas p{font-size:.9em;color:var(--soft);margin:6px 0 8px}#datas label{display:block;font-size:.88em;font-weight:600;margin:8px 0 0}
+#datas input{display:block;width:100%;box-sizing:border-box;border:1.5px solid #ddd;border-radius:10px;padding:9px;font:inherit;margin-top:3px}
+#datas small{display:block;color:var(--soft);margin:10px 0 4px}#datas .ok{display:block;width:100%;border:0;border-radius:999px;background:var(--wa);color:#fff;font:inherit;font-weight:800;padding:13px;margin-top:6px}
+#datas #dx{display:block;margin:6px auto 0;border:0;background:none;color:var(--soft);font:inherit}
+.dbtn{display:block;margin:0 auto 14px;border:1.5px dashed var(--acc);background:#fff;color:var(--acc);border-radius:14px;padding:11px 16px;font:inherit;font-weight:700}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#333;color:#fff;border-radius:12px;padding:10px 16px;z-index:30;font-size:.9em;max-width:90%;display:none}
 .lab{font-size:.82em;color:var(--soft);margin:8px 2px 0;font-weight:600}
 .chip{flex:0 0 auto;border:1.5px solid #ddd;background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:.92em;cursor:pointer;white-space:nowrap}
@@ -76,7 +85,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <body>
 <header><div class="wrap"><h1>Preta Chic 💛</h1><p>Acessórios originais com garantia de fábrica<br>Rua 6, 577 · Centro · Orlândia-SP</p></div></header>
 <div class="wrap">
-<div class="hello">Oi, que bom ter você aqui! 😊 Escolha abaixo o <b>tipo de peça</b>, a <b>faixa de preço</b> e a <b>cor</b> que você procura. Gostou de alguma? Toque em <b>“Quero esta”</b> e a gente te atende na hora pelo WhatsApp.</div>
+<div class="hello" id="hello">Oi, que bom ter você aqui! 😊 Escolha abaixo o <b>tipo de peça</b>, a <b>faixa de preço</b> e a <b>cor</b> que você procura. Gostou de alguma? Toque em <b>“Quero esta”</b> e a gente te atende na hora pelo WhatsApp.</div>
 <div class="sticky">
 <div class="tools"><input id="q" type="search" placeholder="🔎 Fale ou digite: ex. brinco dourado até 100" aria-label="Procurar"><button id="mic" type="button" title="Falar o que procura" aria-label="Falar o que procura">🎤</button></div>
 <div class="row" id="cats"></div>
@@ -90,15 +99,25 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <div class="lab">🎨 Alguma cor?</div>
 <div class="row" id="cores"></div>
 <div class="tools"><span id="und" class="und"></span><select id="ord" aria-label="Ordenar"><option value="n">Novidades</option><option value="a">Menor preço</option><option value="d">Maior preço</option></select></div>
-<div class="info" id="info"></div>
+<div class="info" id="info"></div><button id="vertudo" type="button">Ver o catálogo completo</button>
 <div class="grid" id="grid"></div>
 <button class="more" id="more" hidden>Ver mais peças</button>
 </div>
+<button type="button" class="dbtn" data-datas="1">📅 Quer que a gente avise quem te ama nas suas datas especiais? Toque aqui</button>
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
 <div id="toast"></div>
-<div id="who"><div class="in"><b>Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
-<div id="bar"><div class="gift"><label><input type="checkbox" id="gon"> 🎁 É para presente? Embalagem + cartão escrito à mão</label><input id="gmsg" type="text" maxlength="200" placeholder="✍️ O que escrevemos no cartão? (opcional)" hidden></div><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+<div id="datas"><form class="in" id="dform"><b>📅 Suas datas especiais</b><p>A gente guarda sua lista de desejos ♡ e, perto dessas datas, avisa quem você quiser com as peças que você amou. 💛</p>
+<label>Seu nome<input name="nome" required maxlength="60"></label>
+<label>🎂 Seu aniversário<input name="aniv" placeholder="dia/mês, ex.: 12/06" maxlength="20"></label>
+<label>💍 Aniversário de casamento ou namoro<input name="casam" placeholder="dia/mês" maxlength="20"></label>
+<label>⭐ Outra data importante<input name="outra" placeholder="ex.: formatura 15/03" maxlength="60"></label>
+<label>🎁 Quem podemos avisar para te presentear?<input name="quem" placeholder="nome, ex.: Marcos (marido)" maxlength="60"></label>
+<label>📱 WhatsApp dessa pessoa<input name="tel" type="tel" placeholder="(16) 9...." maxlength="20"></label>
+<small>Só usamos esses dados para te avisar das datas e mostrar sua lista para quem vai te presentear.</small>
+<button type="submit" class="ok">Enviar pelo WhatsApp</button><button type="button" id="dx">Agora não</button></form></div>
+<div id="who"><div class="in"><div class="gift" id="gw"><label><input type="checkbox" id="gon"> 🎁 É para presente? Embalagem com cartão escrito à mão</label><input id="gmsg" type="text" maxlength="200" placeholder="✍️ O que escrevemos no cartão? (opcional)" hidden></div><b id="wt">Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
+<div id="bar"><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><button type="button" data-datas="1" title="Datas especiais">📅</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
 <div id="zoom"><img alt=""><p></p><div><a class="want" style="border-radius:999px;padding:11px 18px;color:#fff;text-decoration:none;font-weight:700" target="_blank" rel="noopener">💬 Quero esta</a> <button type="button">Fechar</button></div></div>
 <script>
 const WA='5516993597667',SELLERS=[['Mari','5516993597667'],['Amanda',''],['Carol','']],BASE='https://pretachic.github.io/Catalago-/';
@@ -107,7 +126,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const tx=x=>x._t||(x._t=slug(x.d+' '+(x.m||'')+' '+(x.r||'')).replace(/-/g,' '));
-const CATS=[['brincos','Brincos','✨'],['colares','Colares','📿'],['pulseiras','Pulseiras','💫'],['aneis','Anéis','💍'],['relogios','Relógios','⌚'],['oculos','Óculos','🕶️'],['perfumes','Perfumes','🌸'],['cosmeticos','Cosméticos','🧴'],['berloques','Berloques','🔮'],['piercings','Piercings','💎'],['bolsas','Bolsas','👜'],['acessorios','Cabelo','🎀'],['difusores','Casa','🕯️'],['presentes','Presentes','🎁']];
+const CATS=[['novidades','Novidades','🆕'],['brincos','Brincos','✨'],['colares','Colares','📿'],['pulseiras','Pulseiras','💫'],['aneis','Anéis','💍'],['relogios','Relógios','⌚'],['oculos','Óculos','🕶️'],['perfumes','Perfumes','🌸'],['cosmeticos','Cosméticos','🧴'],['berloques','Berloques','🔮'],['piercings','Piercings','💎'],['bolsas','Bolsas','👜'],['acessorios','Cabelo','🎀'],['difusores','Casa','🕯️'],['presentes','Presentes','🎁']];
 const KMAP={broches:'presentes',fiooculos:'oculos'};
 const FAIXAS=[['50','Até R$ 50',0,50],['100','R$ 51 a 100',50,100],['500','R$ 101 a 500',100,500],['1000','R$ 501 a 1.000',500,1000],['2000','R$ 1.001 a 2.000',1000,2000],['mais','Acima de R$ 2.000',2000,1e9]];
 const COR=[['amarelo','Amarelo','#f2c230',/amarel|citrino|mostarda/],['azul','Azul','#2f6fd1',/azul|safira|turquesa|agua marinha|aguamarinha|topazio|celeste|marinho|anil|cobalto|indigo|calcedonia|petroleo/],['branco','Branco e pérola','#fff',/branc|madreperola|perola(?! (negra|negro|preta|cinza|dourada|rosa|colorida))/],['cristal','Cristal (incolor)','linear-gradient(135deg,#fff,#dfe8ef)',/cristal|zirconia|transparente|incolor|moissanite|cravejad[oa]s? branc|cravacao branc|ponto de luz/],['dourado','Dourado','#d4a52c',/dourad|ouro/],['marrom','Marrom','#7a4a2a',/marrom|tartaruga|havana|caramelo|cafe|chocolate|bronze|cognac|conhaque/],['prata','Prata','#c9ccd1',/prata|prateado|rodio branco/],['preto','Preto','#1d1a1c',/pret|negro|onix/],['rosa','Rosa','#ee7fb0',/rosa|pink|rose|fucsia|magenta|morganita|coral|salmao|blush/],['roxo','Roxo e lilás','#8a4fc4',/roxo|lilas|ametista|violeta|tanzanita|purpura/],['turmalina','Turmalina (verde água)','#3fc7b6',/turmalina|verde agua|paraiba/],['verde','Verde','#2e9a52',/verde|esmeralda|menta|oliva|militar|peridoto|malaquita/],['vermelho','Vermelho','#d23a3a',/vermelh|rubi|vinho|bordo|cereja|marsala/]];
@@ -180,39 +199,40 @@ const okQ=x=>{const r=PQ;if(r.k.size&&![...r.k].some(k=>k===K(x)||(k==='colares'
 function undl(){const r=PQ,o=[];if(!st.q)return '';if(r.k.size)o.push([...r.k].map(k=>CATS.find(c=>c[0]===k)[1]).join(' ou '));if(r.g)o.push({f:'para ela',m:'para ele',i:'infantil'}[r.g]);if(r.m)o.push(r.m);if(r.o.size)o.push([...r.o].map(v=>COR.find(c=>c[0]===v)[1].toLowerCase()).join(' ou '));if(r.aro)o.push('aro '+r.aro);if(r.min&&r.max)o.push('de R$ '+r.min+' a R$ '+r.max);else if(r.max)o.push('até R$ '+r.max);else if(r.min)o.push('acima de R$ '+r.min);if(r.w.length)o.push('“'+r.w.join(' ')+'”');return o.length?'Entendi: '+o.join(' · '):''}
 const GEN=[['f','Para ela 👩'],['m','Para ele 👨'],['i','Infantil 🧸']];
 let D=[],st={g:'f',k:'',s:[],m:'',a:[],o:[],q:'',ord:'n'},lim=40,LIKE=JSON.parse(localStorage.getItem('pcLike')||'[]');
+let NEWD=0;const NEW=x=>(x.dt||0)>=NEWD;const setNEWD=()=>{const m=String(Math.max(...D.map(x=>x.dt||0)));const d=new Date(+m.slice(0,4),+m.slice(4,6)-1,+m.slice(6)-1);NEWD=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};const CK=(x,k)=>k==='novidades'?NEW(x):K(x)===k;
 const K=x=>x._k||(x._k=x.k==='piercings'&&FAKE(x)?'brincos':(KMAP[x.k]||x.k));
 const okG=x=>{const g=PQ.g||st.g;return g==='i'?INF(x):INF(x)?false:g==='m'?(x.g==='Masculino'||(x.g==='Unissex'&&!['perfumes','oculos'].includes(x.k))):(x.g==='Feminino'||x.g==='Unissex')};
 const okA=x=>!st.a.length||st.a.some(v=>{const f=FAIXAS.find(f=>f[0]===v);return f&&x.p>f[2]&&x.p<=f[3]});
 const okO=x=>!st.o.length||st.o.some(v=>{const c=COR.find(c=>c[0]===v);return c&&c[3].test(tx(x))});
 const PXV=x=>x.enc?x.p:Math.round(x.p*95)/100;
-const msg1=x=>'Oi! Vi no catálogo da Preta Chic e me interessei por esta peça 😍\n'+BASE+'p/'+x.c+'.html\nCód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+'\nValor: '+brl(x.p)+(x.enc?' (sob encomenda)':' (Pix '+brl(PXV(x))+')')+gtx()+'\nAinda tem disponível?';
+const msg1=x=>'Oi! Vi no catálogo da Preta Chic e me interessei por esta peça 😍\n'+BASE+'p/'+x.c+'.html\nCód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+'\nValor: '+brl(x.p)+(x.enc?' (sob encomenda)':' (Pix '+brl(PXV(x))+')')+'\nAinda tem disponível?';
 let GIFT=JSON.parse(localStorage.getItem('pcGift')||'{"on":false,"m":""}');
-const gtx=()=>GIFT.on?'\n\n🎁 É para presente: quero embalagem com cartão escrito à mão.'+(GIFT.m?'\nMensagem do cartão: "'+GIFT.m+'"':''):'';
+const gtx=()=>GIFT.on?'\n\n🎁 É PARA PRESENTE: quero embalagem com cartão escrito à mão.'+(GIFT.m?'\n✍️ Escrever no cartão: "'+GIFT.m+'"':'\n✍️ Cartão: ainda vou dizer o que escrever.'):'\n\n(Não é para presente.)';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-function hash(){const p=[st.g,st.k||'tudo'];if(st.s.length)p.push('tipo',st.s.join('+'));if(st.m)p.push('metal',st.m);if(st.a.length)p.push('preco',st.a.join('+'));if(st.o.length)p.push('cor',st.o.join('+'));return '#'+p.join('-')}
-function read(){const t=location.hash.slice(1).split('-');if(!t[0])return;st.s=[];st.m='';st.a=[];st.o=[];if(['f','m','i'].includes(t[0]))st.g=t[0];st.k=CATS.some(c=>c[0]===t[1])?t[1]:'';for(let i=2;i<t.length;i++){if(t[i]==='tipo')st.s=(t[++i]||'').split('+').filter(Boolean);else if(t[i]==='metal')st.m=MATS.some(m=>m[0]===t[i+1])?t[++i]:'';else if(t[i]==='preco')st.a=(t[++i]||'').split('+').filter(v=>FAIXAS.some(f=>f[0]===v));else if(t[i]==='cor')st.o=(t[++i]||'').split('+').filter(v=>COR.some(c=>c[0]===v))}}
+function hash(){if(st.sel)return '#sel-'+st.sel.join('.');const p=[st.g,st.k||'tudo'];if(st.s.length)p.push('tipo',st.s.join('+'));if(st.m)p.push('metal',st.m);if(st.a.length)p.push('preco',st.a.join('+'));if(st.o.length)p.push('cor',st.o.join('+'));return '#'+p.join('-')}
+function read(){const t=location.hash.slice(1).split('-');if(!t[0])return;st.sel=t[0]==='sel'&&t[1]?t[1].split('.').filter(Boolean):null;if(st.sel)return;st.s=[];st.m='';st.a=[];st.o=[];if(['f','m','i'].includes(t[0]))st.g=t[0];st.k=CATS.some(c=>c[0]===t[1])?t[1]:'';for(let i=2;i<t.length;i++){if(t[i]==='tipo')st.s=(t[++i]||'').split('+').filter(Boolean);else if(t[i]==='metal')st.m=MATS.some(m=>m[0]===t[i+1])?t[++i]:'';else if(t[i]==='preco')st.a=(t[++i]||'').split('+').filter(v=>FAIXAS.some(f=>f[0]===v));else if(t[i]==='cor')st.o=(t[++i]||'').split('+').filter(v=>COR.some(c=>c[0]===v))}}
 function chips(){const G=D.filter(okG);const ga=PQ.g||st.g;
 $('gen').innerHTML=GEN.map(g=>'<button class="chip" data-g="'+g[0]+'" aria-pressed="'+(ga===g[0])+'">'+g[1]+'</button>').join('');
 const B=G.filter(x=>okM(x)&&okA(x)&&okO(x)&&okQ(x));
-$('cats').innerHTML='<button class="chip cat" data-k="" aria-pressed="'+!st.k+'"><i>🛍️</i><small>Tudo</small></button>'+CATS.filter(c=>c[0]===st.k||B.some(x=>K(x)===c[0])).map(c=>'<button class="chip cat" data-k="'+c[0]+'" aria-pressed="'+(st.k===c[0])+'"><i>'+c[2]+'</i><small>'+c[1]+'</small></button>').join('');
-const IK=G.filter(x=>st.k&&K(x)===st.k);SA=st.k?subList(st.k,IK):[];
+$('cats').innerHTML='<button class="chip cat" data-k="" aria-pressed="'+!st.k+'"><i>🛍️</i><small>Tudo</small></button>'+CATS.filter(c=>c[0]===st.k||B.some(x=>CK(x,c[0]))).map(c=>'<button class="chip cat" data-k="'+c[0]+'" aria-pressed="'+(st.k===c[0])+'"><i>'+c[2]+'</i><small>'+c[1]+'</small></button>').join('');
+const IK=G.filter(x=>st.k&&CK(x,st.k));SA=st.k?subList(st.k,IK):[];
 const SB=IK.filter(x=>okM(x)&&okA(x)&&okO(x)&&okQ(x)&&!(st.k==='brincos'&&FAKE(x)));
 const SV=SA.filter(e=>st.s.includes(e[0])||IK.some(x=>okM(x)&&okA(x)&&okO(x)&&okQ(x)&&e[2](x)));
 $('subw').hidden=!SV.length;if(SV.length){$('subl').textContent=SUBL[st.k]||'Que tipo?';$('subs').innerHTML='<button class="chip" data-s="" aria-pressed="'+!st.s.length+'">Todos</button>'+SV.map(e=>'<button class="chip" data-s="'+e[0]+'" aria-pressed="'+st.s.includes(e[0])+'">'+e[1]+'</button>').join('')}
-const C=G.filter(x=>(!st.k||K(x)===st.k)&&okS(x)&&okQ(x));
+const C=G.filter(x=>(!st.k||CK(x,st.k))&&okS(x)&&okQ(x));
 $('mats').innerHTML='<button class="chip" data-m="" aria-pressed="'+!st.m+'">Tanto faz</button>'+MATS.map(m=>'<button class="chip" data-m="'+m[0]+'" aria-pressed="'+(st.m===m[0])+'">'+m[1]+'</button>').join('');
 $('prices').innerHTML='<button class="chip" data-a="" aria-pressed="'+!st.a.length+'">Todos</button>'+FAIXAS.filter(f=>st.a.includes(f[0])||C.some(x=>okM(x)&&okO(x)&&x.p>f[2]&&x.p<=f[3])).map(f=>'<button class="chip" data-a="'+f[0]+'" aria-pressed="'+st.a.includes(f[0])+'">'+f[1]+'</button>').join('');
 $('cores').innerHTML='<button class="chip" data-o="" aria-pressed="'+!st.o.length+'">Todas</button>'+COR.filter(c=>st.o.includes(c[0])||C.some(x=>okM(x)&&okA(x)&&c[3].test(tx(x)))).map(c=>'<button class="chip" data-o="'+c[0]+'" aria-pressed="'+st.o.includes(c[0])+'"><span class="dot" style="background:'+c[2]+'"></span>'+c[1]+'</button>').join('');
 $('und').textContent=undl()}
-function list(){let L=D.filter(x=>okG(x)&&(!st.k||K(x)===st.k)&&okS(x)&&okM(x)&&okA(x)&&okO(x)&&okQ(x));if(st.ord==='a')L.sort((a,b)=>a.p-b.p);else if(st.ord==='d')L.sort((a,b)=>b.p-a.p);else L=L.slice().reverse();return L}
+function list(){let L=D.filter(x=>(!st.sel||st.sel.includes(x.c))&&okG(x)&&(st.sel||!st.k||CK(x,st.k))&&okS(x)&&okM(x)&&okA(x)&&okO(x)&&okQ(x));if(st.ord==='a')L.sort((a,b)=>a.p-b.p);else if(st.ord==='d')L.sort((a,b)=>b.p-a.p);else L=L.map((x,i)=>[x,i]).sort((a,b)=>(b[0].dt||0)-(a[0].dt||0)||b[1]-a[1]).map(a=>a[0]);return L}
 function card(x){const lk=LIKE.includes(x.c);return '<div class="p"><img loading="lazy" src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" data-z="'+x.c+'" alt="'+esc(x.d)+'"><div class="bd"><h3>'+esc(x.d)+'</h3><div class="cod">Cód. '+esc(x.rf||x.c.replace(/[a-z]$/,''))+'</div><div class="pr">'+brl(x.p)+'</div>'+(x.enc?'<div class="enc">Sob encomenda'+(x.pz&&/\d+ dias/.test(x.pz)?' · '+x.pz.match(/\d+ dias/)[0]:'')+'</div>':'<div class="px">'+brl(PXV(x))+' no Pix</div>')+'<div class="bt"><a class="want" href="'+wa(msg1(x))+'" target="_blank" rel="noopener">💬 Quero esta</a><button class="like" data-l="'+x.c+'" aria-pressed="'+lk+'" title="Gostei">'+(lk?'❤':'♡')+'</button></div></div></div>'}
-function draw(){chips();const L=list();const nm=st.k?CATS.find(c=>c[0]===st.k)[1].toLowerCase():'peças';
-$('info').textContent=L.length?(L.length===1?'Encontrei 1 opção para você 💛':'Encontrei '+L.length+' opções de '+nm+' para você 💛'):'';
+function draw(){document.body.classList.toggle('sel',!!st.sel);chips();const L=list();const nm=st.k?CATS.find(c=>c[0]===st.k)[1].toLowerCase():'peças';
+$('info').textContent=st.sel?(L.length?'Separei '+(L.length===1?'esta peça':'estas '+L.length+' peças')+' especialmente para você 💛':'Essas peças já foram vendidas 😕 Fale com a gente que separamos outras!'):st.k==='novidades'&&L.length?'Chegaram '+L.length+' novidades nos últimos dias ✨':L.length?(L.length===1?'Encontrei 1 opção para você 💛':'Encontrei '+L.length+' opções de '+nm+' para você 💛'):'';
 $('grid').innerHTML=L.length?L.slice(0,lim).map(card).join(''):'<div class="empty">Poxa, não encontrei peças com essas escolhas 😕<br>Tente outra faixa de preço ou outra cor,<br>ou <a href="'+wa('Oi! Estou procurando '+(st.k?nm:'uma peça')+' e não achei no catálogo. Pode me ajudar?')+'" target="_blank" rel="noopener">fale com a gente no WhatsApp</a> que a gente procura pra você!</div>';
 $('more').hidden=L.length<=lim;if(location.hash!==hash())history.replaceState(null,'',hash());bar()}
 function bar(){const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('bar').style.display=S.length?'block':'none';$('fab').style.display=S.length?'none':'block';if(!S.length)return;const tot=S.reduce((a,x)=>a+x.p,0),pix=S.reduce((a,x)=>a+PXV(x),0);
 $('bt').innerHTML='<b>'+S.length+(S.length===1?' peça escolhida':' peças escolhidas')+'</b><br>Total '+brl(tot)+' · Pix '+brl(pix);
-$('bsend').href=wa('Oi! Escolhi estas peças no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')'+gtx()+'\nAinda estão disponíveis?')}
+$('bsend').href=wa('Oi! Escolhi estas peças no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')\nAinda estão disponíveis?')}
 document.addEventListener('click',e=>{const b=e.target.closest('button,img[data-z]');if(!b)return;const d=b.dataset;
 if(d.g){st.g=d.g;st.k='';st.s=[];if(PQ.g){PQ.g='';}lim=40;draw();scrollTo({top:$('gen').offsetTop-10})}
 else if(d.k!==undefined){st.k=d.k;st.s=[];lim=40;draw()}
@@ -222,10 +242,14 @@ else if(d.a!==undefined){if(!d.a)st.a=[];else{const i=st.a.indexOf(d.a);i<0?st.a
 else if(d.o!==undefined){if(!d.o)st.o=[];else{const i=st.o.indexOf(d.o);i<0?st.o.push(d.o):st.o.splice(i,1)}lim=40;draw()}
 else if(d.l){const i=LIKE.indexOf(d.l);i<0?LIKE.push(d.l):LIKE.splice(i,1);localStorage.setItem('pcLike',JSON.stringify(LIKE));b.setAttribute('aria-pressed',i<0);b.textContent=i<0?'❤':'♡';bar()}
 else if(d.z){const x=D.find(y=>y.c===d.z);const z=$('zoom');z.querySelector('img').src='img/'+x.c+'.jpg';z.querySelector('p').textContent=x.d+' · '+brl(x.p);z.querySelector('a').href=wa(msg1(x));z.style.display='flex'}
+else if(d.datas){$('datas').style.display='flex'}
+else if(b.id==='vertudo'){st.sel=null;st.k='';draw();scrollTo(0,0)}
 else if(b.id==='more'){lim+=40;draw()}
 else if(b.id==='bclr'){LIKE=[];localStorage.setItem('pcLike','[]');draw()}
 else if(b.closest('#zoom')){$('zoom').style.display='none'}});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||a.closest('#who'))return;const S=SELLERS.filter(x=>x[1]);if(S.length<2)return;e.preventDefault();e.stopPropagation();const t=new URL(a.href).searchParams.get('text')||'';$('wl').innerHTML=S.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/'+x[1]+'?text='+encodeURIComponent(t)+'">💬 Falar com a '+x[0]+'</a>').join('');$('who').style.display='flex'},true);
+let WT='',WG=true;function wlinks(){const S=SELLERS.filter(x=>x[1]);const k=WT.lastIndexOf('\n');const t=WG&&k>0?WT.slice(0,k)+gtx()+WT.slice(k):WT;$('wl').innerHTML=S.map(x=>'<a target="_blank" rel="noopener" href="https://wa.me/'+x[1]+'?text='+encodeURIComponent(t)+'">💬 '+(S.length>1?'Falar com a '+x[0]:'Enviar no WhatsApp')+'</a>').join('');$('wt').textContent=S.length>1?'Com quem você quer falar? 😊':''}
+function pick(t,g){WT=t;WG=g;$('gw').style.display=g?'block':'none';if(!g&&SELLERS.filter(x=>x[1]).length<2){open('https://wa.me/'+SELLERS.find(x=>x[1])[1]+'?text='+encodeURIComponent(t),'_blank');return}wlinks();$('who').style.display='flex'}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||a.closest('#who'))return;e.preventDefault();e.stopPropagation();pick(new URL(a.href).searchParams.get('text')||'',!(a.id==='fab'||a.closest('.empty')))},true);
 $('who').addEventListener('click',e=>{if(e.target.id==='who'||e.target.id==='wx'||e.target.closest('#wl a'))$('who').style.display='none'});
 $('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('zoom').style.display='none'});
 const toast=(t,ms)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms||3500)};
@@ -239,13 +263,18 @@ $('mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window
  r.onend=()=>{window.__rec=null;$('mic').classList.remove('on');$('q').placeholder='🔎 Fale ou digite: ex. brinco dourado até 100'};
  try{r.start()}catch(e){window.__rec=null;$('mic').classList.remove('on');$('q').focus();toast('Toque no 🎤 do seu teclado e fale o que procura',5000)}});
 $('ord').addEventListener('change',e=>{st.ord=e.target.value;draw()});
-const gsave=()=>{localStorage.setItem('pcGift',JSON.stringify(GIFT));$('gmsg').hidden=!GIFT.on;bar();document.querySelectorAll('.p .want').forEach(a=>{const c=a.parentNode.querySelector('[data-l]').dataset.l;const x=D.find(y=>y.c===c);if(x)a.href=wa(msg1(x))})};
+const gsave=()=>{localStorage.setItem('pcGift',JSON.stringify(GIFT));$('gmsg').hidden=!GIFT.on;wlinks()};
 $('gon').checked=GIFT.on;$('gmsg').value=GIFT.m;$('gmsg').hidden=!GIFT.on;
 $('gon').addEventListener('change',e=>{GIFT.on=e.target.checked;gsave()});
 let gt;$('gmsg').addEventListener('input',e=>{clearTimeout(gt);gt=setTimeout(()=>{GIFT.m=e.target.value.trim();gsave()},300)});
+{const nm=(new URLSearchParams(location.search).get('para')||'').trim().slice(0,40);if(nm){const n=esc(nm.charAt(0).toUpperCase()+nm.slice(1));$('hello').innerHTML='Oi, <b>'+n+'</b>! 💛 Fizemos esta <b>seleção especial para você</b>. Gostou de alguma? Toque em <b>“Quero esta”</b> e a gente te atende na hora pelo WhatsApp.';document.title='Seleção especial para '+nm+' · Preta Chic'}}
+$('dx').onclick=()=>$('datas').style.display='none';$('datas').addEventListener('click',e=>{if(e.target.id==='datas')$('datas').style.display='none'});
+$('dform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||'').toString().trim();const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);
+const t='Oi! Quero cadastrar minhas datas especiais na Preta Chic 📅\n\nNome: '+v('nome')+(v('aniv')?'\n🎂 Aniversário: '+v('aniv'):'')+(v('casam')?'\n💍 Casamento/namoro: '+v('casam'):'')+(v('outra')?'\n⭐ Outra data: '+v('outra'):'')+(v('quem')?'\n🎁 Pode avisar: '+v('quem')+(v('tel')?' – '+v('tel'):''):'')+(S.length?'\n\n♡ Minha lista de desejos:\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n'):'');
+$('datas').style.display='none';pick(t,false)});
 $('fab').href=wa('Oi! Vim pelo catálogo da Preta Chic e queria uma ajuda para escolher uma peça 😊');
 addEventListener('hashchange',()=>{read();draw()});
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);read();draw()});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);setNEWD();read();draw()});
 </script>
 </body>
 </html>
