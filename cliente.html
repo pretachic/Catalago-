@@ -63,6 +63,7 @@ select{border:1.5px solid #ddd;border-radius:999px;padding:9px 10px;font:inherit
 #bar .in{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center}
 #bar .t{flex:1;font-size:.9em;line-height:1.3}
 #bar a{background:var(--wa);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;white-space:nowrap}
+.gift{max-width:1100px;margin:0 auto 8px;font-size:.88em}.gift label{display:flex;gap:8px;align-items:center}.gift input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}#gmsg{width:100%;margin-top:6px;border:1.5px solid #ddd;border-radius:10px;padding:9px;font:inherit;font-size:.95em;box-sizing:border-box}
 #bar button{border:0;background:none;color:var(--soft);font:inherit;text-decoration:underline}
 .fab{position:fixed;right:14px;bottom:16px;background:var(--wa);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:8}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column;gap:10px;padding:14px}
@@ -97,7 +98,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
 <div id="toast"></div>
 <div id="who"><div class="in"><b>Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
-<div id="bar"><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+<div id="bar"><div class="gift"><label><input type="checkbox" id="gon"> 🎁 É para presente? Embalagem + cartão escrito à mão</label><input id="gmsg" type="text" maxlength="200" placeholder="✍️ O que escrevemos no cartão? (opcional)" hidden></div><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
 <div id="zoom"><img alt=""><p></p><div><a class="want" style="border-radius:999px;padding:11px 18px;color:#fff;text-decoration:none;font-weight:700" target="_blank" rel="noopener">💬 Quero esta</a> <button type="button">Fechar</button></div></div>
 <script>
 const WA='5516993597667',SELLERS=[['Mari','5516993597667'],['Amanda',''],['Carol','']],BASE='https://pretachic.github.io/Catalago-/';
@@ -184,7 +185,9 @@ const okG=x=>{const g=PQ.g||st.g;return g==='i'?INF(x):INF(x)?false:g==='m'?(x.g
 const okA=x=>!st.a.length||st.a.some(v=>{const f=FAIXAS.find(f=>f[0]===v);return f&&x.p>f[2]&&x.p<=f[3]});
 const okO=x=>!st.o.length||st.o.some(v=>{const c=COR.find(c=>c[0]===v);return c&&c[3].test(tx(x))});
 const PXV=x=>x.enc?x.p:Math.round(x.p*95)/100;
-const msg1=x=>'Oi! Vi no catálogo da Preta Chic e me interessei por esta peça 😍\n'+BASE+'p/'+x.c+'.html\nCód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+'\nValor: '+brl(x.p)+(x.enc?' (sob encomenda)':' (Pix '+brl(PXV(x))+')')+'\nAinda tem disponível?';
+const msg1=x=>'Oi! Vi no catálogo da Preta Chic e me interessei por esta peça 😍\n'+BASE+'p/'+x.c+'.html\nCód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+'\nValor: '+brl(x.p)+(x.enc?' (sob encomenda)':' (Pix '+brl(PXV(x))+')')+gtx()+'\nAinda tem disponível?';
+let GIFT=JSON.parse(localStorage.getItem('pcGift')||'{"on":false,"m":""}');
+const gtx=()=>GIFT.on?'\n\n🎁 É para presente: quero embalagem com cartão escrito à mão.'+(GIFT.m?'\nMensagem do cartão: "'+GIFT.m+'"':''):'';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 function hash(){const p=[st.g,st.k||'tudo'];if(st.s.length)p.push('tipo',st.s.join('+'));if(st.m)p.push('metal',st.m);if(st.a.length)p.push('preco',st.a.join('+'));if(st.o.length)p.push('cor',st.o.join('+'));return '#'+p.join('-')}
 function read(){const t=location.hash.slice(1).split('-');if(!t[0])return;st.s=[];st.m='';st.a=[];st.o=[];if(['f','m','i'].includes(t[0]))st.g=t[0];st.k=CATS.some(c=>c[0]===t[1])?t[1]:'';for(let i=2;i<t.length;i++){if(t[i]==='tipo')st.s=(t[++i]||'').split('+').filter(Boolean);else if(t[i]==='metal')st.m=MATS.some(m=>m[0]===t[i+1])?t[++i]:'';else if(t[i]==='preco')st.a=(t[++i]||'').split('+').filter(v=>FAIXAS.some(f=>f[0]===v));else if(t[i]==='cor')st.o=(t[++i]||'').split('+').filter(v=>COR.some(c=>c[0]===v))}}
@@ -209,7 +212,7 @@ $('grid').innerHTML=L.length?L.slice(0,lim).map(card).join(''):'<div class="empt
 $('more').hidden=L.length<=lim;if(location.hash!==hash())history.replaceState(null,'',hash());bar()}
 function bar(){const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('bar').style.display=S.length?'block':'none';$('fab').style.display=S.length?'none':'block';if(!S.length)return;const tot=S.reduce((a,x)=>a+x.p,0),pix=S.reduce((a,x)=>a+PXV(x),0);
 $('bt').innerHTML='<b>'+S.length+(S.length===1?' peça escolhida':' peças escolhidas')+'</b><br>Total '+brl(tot)+' · Pix '+brl(pix);
-$('bsend').href=wa('Oi! Escolhi estas peças no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')\nAinda estão disponíveis?')}
+$('bsend').href=wa('Oi! Escolhi estas peças no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')'+gtx()+'\nAinda estão disponíveis?')}
 document.addEventListener('click',e=>{const b=e.target.closest('button,img[data-z]');if(!b)return;const d=b.dataset;
 if(d.g){st.g=d.g;st.k='';st.s=[];if(PQ.g){PQ.g='';}lim=40;draw();scrollTo({top:$('gen').offsetTop-10})}
 else if(d.k!==undefined){st.k=d.k;st.s=[];lim=40;draw()}
@@ -236,6 +239,10 @@ $('mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window
  r.onend=()=>{window.__rec=null;$('mic').classList.remove('on');$('q').placeholder='🔎 Fale ou digite: ex. brinco dourado até 100'};
  try{r.start()}catch(e){window.__rec=null;$('mic').classList.remove('on');$('q').focus();toast('Toque no 🎤 do seu teclado e fale o que procura',5000)}});
 $('ord').addEventListener('change',e=>{st.ord=e.target.value;draw()});
+const gsave=()=>{localStorage.setItem('pcGift',JSON.stringify(GIFT));$('gmsg').hidden=!GIFT.on;bar();document.querySelectorAll('.p .want').forEach(a=>{const c=a.parentNode.querySelector('[data-l]').dataset.l;const x=D.find(y=>y.c===c);if(x)a.href=wa(msg1(x))})};
+$('gon').checked=GIFT.on;$('gmsg').value=GIFT.m;$('gmsg').hidden=!GIFT.on;
+$('gon').addEventListener('change',e=>{GIFT.on=e.target.checked;gsave()});
+let gt;$('gmsg').addEventListener('input',e=>{clearTimeout(gt);gt=setTimeout(()=>{GIFT.m=e.target.value.trim();gsave()},300)});
 $('fab').href=wa('Oi! Vim pelo catálogo da Preta Chic e queria uma ajuda para escolher uma peça 😊');
 addEventListener('hashchange',()=>{read();draw()});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);read();draw()});
