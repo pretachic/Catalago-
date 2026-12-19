@@ -318,7 +318,7 @@ $('ord').addEventListener('change',e=>{st.ord=e.target.value;draw()});
 const gsave=()=>{localStorage.setItem('pcGift',JSON.stringify(GIFT));$('gmsg').hidden=!GIFT.on;wlinks()};
 $('gon').checked=GIFT.on;$('gmsg').value=GIFT.m;$('gmsg').hidden=!GIFT.on;
 $('gon').addEventListener('change',e=>{GIFT.on=e.target.checked;gsave()});
-let gt;$('gmsg').addEventListener('input',e=>{clearTimeout(gt);gt=setTimeout(()=>{GIFT.m=e.target.value.trim();gsave()},300)});
+$('gmsg').addEventListener('input',e=>{GIFT.m=e.target.value.trim();gsave()});
 {const nm=(new URLSearchParams(location.search).get('para')||'').trim().slice(0,40);if(nm){const n=esc(nm.charAt(0).toUpperCase()+nm.slice(1));$('hello').innerHTML='Oi, <b>'+n+'</b>! 💛 '+(location.hash.startsWith('#sel-')?'Fizemos esta <b>seleção especial para você</b>.':'Preparamos o nosso catálogo <b>especialmente para você</b> escolher com calma.')+' Gostou de alguma? Toque em <b>“Comprar”</b> em cada peça que quiser e depois em <b>“Enviar pedido no WhatsApp”</b>: a gente te atende na hora.';document.title='Seleção especial para '+nm+' · Preta Chic'}}
 $('dx').onclick=()=>$('datas').style.display='none';$('datas').addEventListener('click',e=>{if(e.target.id==='datas')$('datas').style.display='none'});
 $('dform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||'').toString().trim();const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);
