@@ -63,18 +63,18 @@ select{border:1.5px solid #ddd;border-radius:999px;padding:9px 10px;font:inherit
 .p .pr{font-weight:800;font-size:1.1em}
 .p .px{font-size:.78em;color:var(--wa);font-weight:600}
 .p .enc{font-size:.74em;color:#9a5b00;font-weight:600}
-.p .bt{margin-top:auto;display:flex;gap:6px}
+.p .bt{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
 .p .bt a,.p .bt button{flex:1;text-align:center;border:0;border-radius:12px;padding:9px 6px;font:inherit;font-size:.82em;font-weight:700;cursor:pointer;text-decoration:none}
 .want{background:var(--wa);color:#fff}
-.like{background:var(--acc2);color:var(--acc);flex:0 0 44px!important}
+.like{background:var(--acc2);color:var(--acc);flex:1 1 100%!important;font-size:.78em!important}
 .like[aria-pressed=true]{background:var(--acc);color:#fff}
 .more{display:block;margin:0 auto 120px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700}
 .empty{grid-column:1/-1;background:#fff;border-radius:16px;padding:22px;text-align:center;line-height:1.5}
 .empty a{color:var(--wa);font-weight:700}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.12);padding:10px 12px;display:none;z-index:9}
-#bar .in{max-width:1100px;margin:0 auto;display:flex;gap:10px;align-items:center}
-#bar .t{flex:1;font-size:.9em;line-height:1.3}
-#bar a{background:var(--wa);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;white-space:nowrap}
+#bar .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#bar .t{flex:1 1 100%;font-size:.9em;line-height:1.3}
+#bar a{margin-left:auto;background:var(--wa);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;white-space:nowrap}
 .gift{max-width:1100px;margin:0 auto 8px;font-size:.88em}.gift label{display:flex;gap:8px;align-items:center}.gift input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}#gmsg{width:100%;margin-top:6px;border:1.5px solid #ddd;border-radius:10px;padding:9px;font:inherit;font-size:.95em;box-sizing:border-box}
 #bar button{border:0;background:none;color:var(--soft);font:inherit;text-decoration:underline}
 .fab{position:fixed;right:14px;bottom:16px;background:var(--wa);color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:8}
@@ -89,6 +89,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <header><div class="wrap"><h1>Preta Chic 💛</h1><p>Acessórios originais com garantia de fábrica<br>Rua 6, 577 · Centro · Orlândia-SP</p></div></header>
 <div class="wrap">
 <div class="hello" id="hello">Oi, que bom ter você aqui! 😊 Escolha abaixo o <b>tipo de peça</b>, a <b>faixa de preço</b> e a <b>cor</b> que você procura. Gostou de alguma? Toque em <b>“Quero esta”</b> e a gente te atende na hora pelo WhatsApp.</div>
+<button type="button" class="dbtn" data-datas="1">📅 Cadastre suas datas especiais (aniversário, casamento…) e a gente avisa quem te ama 💛</button>
 <div class="sticky">
 <div class="tools"><input id="q" type="search" placeholder="🔎 Fale ou digite: ex. brinco dourado até 100" aria-label="Procurar"><button id="mic" type="button" title="Falar o que procura" aria-label="Falar o que procura">🎤</button></div>
 <div class="row" id="cats"></div>
@@ -112,7 +113,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
 <div id="toast"></div>
-<div id="datas"><form class="in" id="dform"><b>📅 Suas datas especiais</b><p>A gente guarda sua lista de desejos ♡ e, perto dessas datas, avisa quem você quiser com as peças que você amou. 💛</p>
+<div id="datas"><form class="in" id="dform"><b>📅 Suas datas especiais</b><p>A gente guarda o seu carrinho do desejo 🛒 e, perto dessas datas, avisa quem você quiser com as peças que você amou. 💛</p>
 <label>Seu nome<input name="nome" required maxlength="60"></label>
 <label>🎂 Seu aniversário<input name="aniv" placeholder="dia/mês, ex.: 12/06" maxlength="20"></label>
 <label>💍 Aniversário de casamento ou namoro<input name="casam" placeholder="dia/mês" maxlength="20"></label>
@@ -122,7 +123,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <small>Só usamos esses dados para te avisar das datas e mostrar sua lista para quem vai te presentear.</small>
 <button type="submit" class="ok">Enviar pelo WhatsApp</button><button type="button" id="dx">Agora não</button></form></div>
 <div id="who"><div class="in"><div class="gift" id="gw"><label><input type="checkbox" id="gon"> 🎁 É para presente? Embalagem com cartão escrito à mão</label><input id="gmsg" type="text" maxlength="200" placeholder="✍️ O que escrevemos no cartão? (opcional)" hidden></div><b id="wt">Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
-<div id="bar"><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><button type="button" data-datas="1" title="Datas especiais">📅</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></div>
+<div id="bar"><div class="in"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><button type="button" data-datas="1" title="Datas especiais">📅 Datas</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar carrinho no WhatsApp</a></div></div>
 <div id="zoom"><img alt=""><p></p><div><a class="want" style="border-radius:999px;padding:11px 18px;color:#fff;text-decoration:none;font-weight:700" target="_blank" rel="noopener">💬 Quero esta</a> <button type="button">Fechar</button></div></div>
 <script>
 const WA='5516993597667',SELLERS=[['Mari','5516993597667'],['Amanda','5516981940029'],['Carol','5516982330026']],BASE='https://pretachic.github.io/Catalago-/';
@@ -240,7 +241,7 @@ $('qtds').innerHTML=QOP.filter(q=>!q[0]||q[0]===st.n||C.some(x=>!x.enc&&(x.qt||1
 $('cores').innerHTML='<button class="chip" data-o="" aria-pressed="'+!st.o.length+'">Todas</button>'+COR.filter(c=>st.o.includes(c[0])||C.some(x=>okM(x)&&okA(x)&&CO(x,c[0]))).map(c=>'<button class="chip" data-o="'+c[0]+'" aria-pressed="'+st.o.includes(c[0])+'"><span class="dot" style="background:'+c[2]+'"></span>'+c[1]+'</button>').join('');
 $('und').textContent=undl()}
 function list(){let L=D.filter(x=>(!st.sel||st.sel.includes(x.c))&&okG(x)&&(st.sel||!st.k||CK(x,st.k))&&okS(x)&&(!st.t||TIP(x)===st.t)&&okM(x)&&okA(x)&&okO(x)&&okQ(x));if(st.ord==='a')L.sort((a,b)=>a.p-b.p);else if(st.ord==='d')L.sort((a,b)=>b.p-a.p);else L=L.map((x,i)=>[x,i]).sort((a,b)=>(b[0].dt||0)-(a[0].dt||0)||b[1]-a[1]).map(a=>a[0]);return L}
-function card(x){const lk=LIKE.includes(x.c);return '<div class="p"><img loading="lazy" src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" data-z="'+x.c+'" alt="'+esc(x.d)+'"><div class="bd"><h3>'+esc(x.d)+'</h3><div class="cod">Cód. '+esc(x.rf||x.c.replace(/[a-z]$/,''))+'</div><div class="pr">'+brl(x.p)+'</div>'+(x.enc?'<div class="enc">Sob encomenda'+(x.pz&&/\d+ dias/.test(x.pz)?' · '+x.pz.match(/\d+ dias/)[0]:'')+'</div>':'<div class="px">'+brl(PXV(x))+' no Pix</div>')+(!x.enc&&x.qt?'<div class="stk">📦 '+(x.qt===1?'Peça única: 1 disponível':x.qt+' unidades disponíveis')+'</div>':'')+(QMX(x)>1?'<div class="qty">Quantidade <button type="button" data-qd="'+x.c+'" data-qv="-1" aria-label="Menos">−</button><b>'+qn(x)+'</b><button type="button" data-qd="'+x.c+'" data-qv="1" aria-label="Mais">+</button></div>':'')+'<div class="bt"><a class="want" href="'+wa(msg1(x))+'" target="_blank" rel="noopener">💬 Quero esta</a><button class="like" data-l="'+x.c+'" aria-pressed="'+lk+'" title="Gostei">'+(lk?'❤':'♡')+'</button></div></div></div>'}
+function card(x){const lk=LIKE.includes(x.c);return '<div class="p"><img loading="lazy" src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" data-z="'+x.c+'" alt="'+esc(x.d)+'"><div class="bd"><h3>'+esc(x.d)+'</h3><div class="cod">Cód. '+esc(x.rf||x.c.replace(/[a-z]$/,''))+'</div><div class="pr">'+brl(x.p)+'</div>'+(x.enc?'<div class="enc">Sob encomenda'+(x.pz&&/\d+ dias/.test(x.pz)?' · '+x.pz.match(/\d+ dias/)[0]:'')+'</div>':'<div class="px">'+brl(PXV(x))+' no Pix</div>')+(!x.enc&&x.qt?'<div class="stk">📦 '+(x.qt===1?'Peça única: 1 disponível':x.qt+' unidades disponíveis')+'</div>':'')+(QMX(x)>1?'<div class="qty">Quantidade <button type="button" data-qd="'+x.c+'" data-qv="-1" aria-label="Menos">−</button><b>'+qn(x)+'</b><button type="button" data-qd="'+x.c+'" data-qv="1" aria-label="Mais">+</button></div>':'')+'<div class="bt"><a class="want" href="'+wa(msg1(x))+'" target="_blank" rel="noopener">💬 Quero esta</a><button class="like" data-l="'+x.c+'" aria-pressed="'+lk+'" title="Carrinho do desejo">'+(lk?'🛒 ✓ No carrinho do desejo':'🛒 Carrinho do desejo')+'</button></div></div></div>'}
 function draw(){document.body.classList.toggle('sel',!!st.sel);document.body.classList.toggle('pz',st.k==='personalizados');chips();const L=list();const nm=st.k?CATS.find(c=>c[0]===st.k)[1].toLowerCase():'peças';
 $('info').textContent=st.sel?(L.length?'Separei '+(L.length===1?'esta peça':'estas '+L.length+' peças')+' especialmente para você 💛':'Essas peças já foram vendidas 😕 Fale com a gente que separamos outras!'):st.k==='novidades'&&L.length?'Chegaram '+L.length+' novidades nos últimos dias ✨':L.length?(L.length===1?'Encontrei 1 opção para você 💛':'Encontrei '+L.length+' opções de '+nm+' para você 💛'):'';
 const LB=st.k?D.filter(x=>okG(x)&&CK(x,st.k)&&okM(x)&&okA(x)&&okO(x)&&okQ(x)).reverse():[];const FD=st.k&&!st.all&&!st.s.length&&!st.q&&!st.sel&&SA.length>1?SA.map(e=>{const P=LB.filter(x=>e[2](x)&&(st.k!=='brincos'||e[0]==='piercingfake'||!FAKE(x)));return P.length?[e,P]:null}).filter(Boolean):[];
@@ -250,8 +251,8 @@ if(FD.length){$('grid').innerHTML='<button class="fc all" data-fs="*"><img loadi
 $('grid').innerHTML=L.length?L.slice(0,lim).map(card).join(''):'<div class="empty">Poxa, não encontrei peças com essas escolhas 😕<br>Tente outra faixa de preço ou outra cor,<br>ou <a href="'+wa('Oi! Estou procurando '+(st.k?nm:'uma peça')+' e não achei no catálogo. Pode me ajudar?')+'" target="_blank" rel="noopener">fale com a gente no WhatsApp</a> que a gente procura pra você!</div>';
 $('more').hidden=L.length<=lim;if(location.hash!==hash())history.replaceState(null,'',hash());bar()}
 function bar(){const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);$('bar').style.display=S.length?'block':'none';$('fab').style.display=S.length?'none':'block';if(!S.length)return;const tot=S.reduce((a,x)=>a+x.p*qn(x),0),pix=S.reduce((a,x)=>a+PXV(x)*qn(x),0),nq=S.reduce((a,x)=>a+qn(x),0);
-$('bt').innerHTML='<b>'+nq+(nq===1?' peça escolhida':' peças escolhidas')+'</b><br>Total '+brl(tot)+' · Pix '+brl(pix);
-$('bsend').href=wa('Oi! Escolhi estas peças no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+(qn(x)>1?qn(x)+' × '+brl(x.p)+' = '+brl(x.p*qn(x)):brl(x.p))+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')\nAinda estão disponíveis?')}
+$('bt').innerHTML='<b>🛒 Carrinho do desejo: '+nq+(nq===1?' peça':' peças')+'</b> · Total '+brl(tot)+' · Pix '+brl(pix);
+$('bsend').href=wa('Oi! Montei meu carrinho do desejo no catálogo da Preta Chic 😍\n\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+(qn(x)>1?qn(x)+' × '+brl(x.p)+' = '+brl(x.p*qn(x)):brl(x.p))+'\n  '+BASE+'p/'+x.c+'.html').join('\n')+'\n\nTotal: '+brl(tot)+' (Pix '+brl(pix)+')\nAinda estão disponíveis?')}
 document.addEventListener('click',e=>{const b=e.target.closest('button,img[data-z]');if(!b)return;const d=b.dataset;
 if(d.g){st.g=d.g;st.k='';st.s=[];if(PQ.g){PQ.g='';}lim=40;draw();scrollTo({top:$('gen').offsetTop-10})}
 else if(d.k!==undefined){st.k=d.k;st.s=[];st.t='';st.all2=false;st.all=false;lim=40;draw()}
@@ -263,7 +264,7 @@ else if(d.m!==undefined){st.m=d.m;lim=40;draw()}
 else if(d.a!==undefined){if(!d.a)st.a=[];else{const i=st.a.indexOf(d.a);i<0?st.a.push(d.a):st.a.splice(i,1)}lim=40;draw()}
 else if(d.n!==undefined){st.n=+d.n||0;lim=40;draw()}
 else if(d.o!==undefined){if(!d.o)st.o=[];else{const i=st.o.indexOf(d.o);i<0?st.o.push(d.o):st.o.splice(i,1)}lim=40;draw()}
-else if(d.l){const i=LIKE.indexOf(d.l);i<0?LIKE.push(d.l):LIKE.splice(i,1);localStorage.setItem('pcLike',JSON.stringify(LIKE));b.setAttribute('aria-pressed',i<0);b.textContent=i<0?'❤':'♡';bar()}
+else if(d.l){const i=LIKE.indexOf(d.l);i<0?LIKE.push(d.l):LIKE.splice(i,1);localStorage.setItem('pcLike',JSON.stringify(LIKE));b.setAttribute('aria-pressed',i<0);b.textContent=i<0?'🛒 ✓ No carrinho do desejo':'🛒 Carrinho do desejo';bar()}
 else if(d.z){const x=D.find(y=>y.c===d.z);const z=$('zoom');z.querySelector('img').src='img/'+x.c+'.jpg';z.querySelector('p').textContent=x.d+' · '+brl(x.p);z.querySelector('a').href=wa(msg1(x));z.style.display='flex'}
 else if(d.datas){$('datas').style.display='flex'}
 else if(b.id==='volta'){if(history.state&&history.state.f)history.back();else if(st.t||st.all2){st.t='';st.all2=false;lim=40;draw();scrollTo(0,FY2)}else{st.s=[];st.all=false;lim=40;draw();scrollTo(0,FY)}}
