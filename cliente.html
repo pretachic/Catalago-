@@ -135,7 +135,7 @@ const COR=[['amarelo','Amarelo','#f2c230',/amarel|citrino|mostarda/],['azul','Az
 const SRC=COR.filter(c=>!['branco','prata','dourado','cristal'].includes(c[0])).map(c=>c[3].source).join('|')+'|colori|colors?\\b|mix|fume|champagne|furta|colombiana|rodolita|negra|granada|labradorita|ambar|abalone|olho grego';const CA=new RegExp('(^| )('+SRC+')');const CS=t=>t.replace(/(banho de )?rodio (branco|negro)|ouro (18k? )?(branco|rose|amarelo)|banho de ouro/g,' ');for(const k of ['branco','cristal']){const c=COR.find(c=>c[0]===k),r=c[3];c[3]={test:t=>{t=CS(t);return r.test(t)&&!CA.test(t)}}}
 const ARO=x=>String(x.aro||((tx(x).match(/\baro (\d{1,2})\b/)||[])[1]||''));
 const ctx=x=>x._c||(x._c=slug(x.d+' '+(x.r||'')).replace(/-/g,' '));
-const CO=(x,k)=>x.co?x.co.includes(k):(c=>!!c&&c[3].test(ctx(x)))(COR.find(c=>c[0]===k));
+const COJ=['brincos','colares','pulseiras','aneis','berloques','piercings','broches','acessorios'];const CO=(x,k)=>COJ.includes(x.k)?!!(x.co&&x.co.includes(k)):(c=>!!c&&c[3].test(ctx(x)))(COR.find(c=>c[0]===k));
 const INF=x=>!x.ad&&(!!x.inf||(x.k==='aneis'&&['11','12','13'].includes(ARO(x)))||/infantil|kids|crianca|bebe|disney|homem aranha|mickey|minnie/.test(tx(x)));
 const FAKE=x=>/brinco (piercing )?fake|piercing fake|fake argola|argola fake/.test(tx(x));
 const PRE=x=>/pressao/.test(tx(x));
