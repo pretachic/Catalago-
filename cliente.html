@@ -421,5 +421,5 @@ $('nvs').onclick=()=>{sacDraw();$('sac').style.display='flex'};
 $('sacx').onclick=()=>{$('sac').style.display='none'};$('sac').addEventListener('click',e=>{if(e.target.id==='sac')$('sac').style.display='none';const r=e.target.closest('[data-sr]');if(r){const i=PED.indexOf(r.dataset.sr);if(i>=0)PED.splice(i,1);localStorage.setItem('cliPed',JSON.stringify(PED));draw();sacDraw()}});
 navUpd();
 </script>
-<script>(function(){var CV='2026121887';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
+<script>(function(){var CV='2026121888';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
 </html>
