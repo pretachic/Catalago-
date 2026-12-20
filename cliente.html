@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 .more[hidden],.fim[hidden]{display:none}
 .fim{text-align:center;margin:22px auto;color:#555;font-size:15px}
 .xfw{position:relative}.xfw .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.xfw .car::-webkit-scrollbar{display:none}.xfw .sl{flex:0 0 100%;scroll-snap-align:start}.xa{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(0,0,0,.55);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;line-height:34px;padding:0;cursor:pointer;z-index:2}.xa.l{left:6px}.xa.r{right:6px}.xn{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:.72em;font-weight:700;padding:3px 9px;border-radius:999px;pointer-events:none}
-#topo{position:fixed;left:12px;bottom:84px;z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#1d1a1c;color:#fff;font:inherit;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25)}</style>
+#topo{position:fixed;left:12px;bottom:84px;z-index:40;border:0;border-radius:999px;padding:10px 14px;background:#1d1a1c;color:#fff;font:inherit;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25)}#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#f4f2f3;border-top:1px solid #e2dfe1;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.08)}#nav button{flex:1;border:0;background:none;font:inherit;font-size:.8em;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;position:relative}#nav button i{font-style:normal;font-size:1.5em;line-height:1.2}#nav button.on{color:#1d1a1c;font-weight:800}#nav button.on i{background:#1d1a1c;color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#nav .bd{position:absolute;top:0;right:calc(50% - 26px);background:#c62828;color:#fff;border-radius:999px;font-size:.75em;min-width:18px;padding:1px 5px;font-weight:700}#nav .bd:empty{display:none}body.nav #bar{bottom:calc(64px + env(safe-area-inset-bottom))}body.nav .fab{display:none!important}body.nav .grid,body.nav .fold{margin-bottom:170px}#sac{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end}#sac .in{background:#fff;width:100%;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(90px + env(safe-area-inset-bottom))}#sac h3{margin:4px 0 10px}#sac .it{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}#sac .it img{width:64px;height:64px;object-fit:cover;border-radius:10px}#sac .it div{flex:1;font-size:.9em}#sac .it button{border:0;background:#eee;border-radius:999px;width:30px;height:30px}#sac .tot{font-weight:800;margin:12px 0}#sac a.go{display:block;text-align:center;background:var(--wa);color:#fff;border-radius:999px;padding:13px;font-weight:800;text-decoration:none;margin-top:6px}#sac .x{float:right;border:0;background:#eee;border-radius:999px;padding:6px 12px;font:inherit}</style>
 </head>
 <body>
 <header><div class="wrap"><h1>Preta Chic 💛</h1><p>Acessórios originais com garantia de fábrica<br>Rua 6, 577 · Centro · Orlândia-SP</p></div></header>
@@ -114,12 +114,12 @@ footer{text-align:center;color:var(--soft);font-size:.85em;padding:0 16px 130px;
 <div class="tools"><span id="und" class="und"></span><select id="ord" aria-label="Ordenar"><option value="n">Novidades</option><option value="a">Menor preço</option><option value="d">Maior preço</option></select></div>
 <button id="volta" type="button" hidden>← Voltar</button><div class="info" id="info"></div><button id="vertudo" type="button">Ver o catálogo completo</button>
 <div class="grid" id="grid"></div>
-<button id="topo" type="button" hidden aria-label="Voltar ao topo">⬆ Topo</button><button class="more" id="more" type="button" hidden>Ver mais peças</button><div class="fim" id="fim" hidden>Você viu todas as peças 💛</div>
+<button class="more" id="more" type="button" hidden>Ver mais peças</button><div class="fim" id="fim" hidden>Você viu todas as peças 💛</div>
 </div>
 <button type="button" class="dbtn" data-datas="1">📅 Quer que a gente avise quem te ama nas suas datas especiais? Toque aqui</button>
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
-<div id="toast"></div>
+<div id="toast"></div><nav id="nav"><button type="button" id="nvc" class="on"><i>🏠</i>Catálogo</button><button type="button" id="nvp"><i>🔎</i>Pesquisa</button><button type="button" id="nvs"><i>🛍️</i>Sacola<span class="bd" id="nvb"></span></button><button type="button" id="nvf"><i>💬</i>Falar</button></nav><div id="sac"><div class="in"><button class="x" type="button" id="sacx">Fechar</button><h3>🛍️ Minha sacola</h3><div id="sacl"></div></div></div>
 <div id="datas"><form class="in" id="dform"><b>📅 Suas datas especiais</b><p>A gente guarda o seu carrinho do desejo 🛒 e, perto dessas datas, avisa quem você quiser com as peças que você amou. 💛</p>
 <label>Seu nome<input name="nome" required maxlength="60"></label>
 <label>🎂 Seu aniversário<input name="aniv" placeholder="dia/mês, ex.: 12/06" maxlength="20"></label>
@@ -330,7 +330,21 @@ $('fab').href=wa('Oi! Vim pelo catálogo da Preta Chic e queria uma ajuda para e
 addEventListener('hashchange',()=>{read();draw()});let FY=0,FY2=0;addEventListener('popstate',()=>{const lv2=!!(st.t||st.all2);st.all=false;st.allk=false;read();lim=40;draw();setTimeout(()=>scrollTo(0,lv2?FY2:FY),30)});
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);setNEWD();read();draw()});
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.xa');if(!b)return;e.stopPropagation();e.preventDefault();const c=b.parentNode.querySelector('.car');c.scrollBy({left:(+b.dataset.xd)*c.clientWidth,behavior:'smooth'})},true);addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('car')||!c.parentNode.classList.contains('xfw'))return;const n=c.parentNode.querySelector('.xn');if(n)n.textContent='📷 '+(Math.round(c.scrollLeft/c.clientWidth)+1)+'/'+c.children.length},true);
-addEventListener('scroll',()=>{const t=$('topo');if(t)t.hidden=scrollY<1200},{passive:true});$('topo').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.body.classList.add('nav');
+function navUpd(){const n=PED.length;$('nvb').textContent=n?n:'';}
+const _bar=bar;bar=function(){_bar();navUpd()};
+$('nvc').onclick=()=>{const home=!st.k&&!st.q&&!st.sel&&!st.allk;if(home){scrollTo({top:0,behavior:'smooth'});return}st.k='';st.s=[];st.t='';st.all=false;st.all2=false;st.allk=false;st.sel=null;if(st.q){st.q='';$('q').value='';if(typeof PQ!=='undefined')PQ.g=''}lim=40;draw();scrollTo({top:0,behavior:'smooth'})};
+$('nvp').onclick=()=>{const q=$('q');scrollTo({top:Math.max(0,q.getBoundingClientRect().top+scrollY-80),behavior:'smooth'});setTimeout(()=>q.focus(),350)};
+$('nvf').onclick=()=>$('fab').click();
+function sacDraw(){const P=PED.map(c=>D.find(x=>x.c===c)).filter(Boolean);const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);let h='';
+if(!P.length)h+='<p>Sua sacola está vazia. Toque em <b>🛒 Comprar</b> nas peças que você gostar 💛</p>';
+else{h+=P.map(x=>'<div class="it"><img src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" alt=""><div>'+esc(x.d)+'<br><b>'+(qn(x)>1?qn(x)+' × ':'')+brl(x.p)+'</b></div><button type="button" data-sr="'+x.c+'" aria-label="Tirar">✕</button></div>').join('');
+const t=P.reduce((a,x)=>a+x.p*qn(x),0),px=P.reduce((a,x)=>a+PXV(x)*qn(x),0);h+='<div class="tot">Total '+brl(t)+' · no Pix '+brl(px)+'</div><a class="go" id="sacgo" href="'+$('psend').href+'" target="_blank" rel="noopener">📲 Enviar pedido no WhatsApp</a>'}
+if(S.length)h+='<h3 style="margin-top:18px">🛒 Carrinho do desejo ('+S.length+')</h3>'+S.map(x=>'<div class="it"><img src="t/'+x.c+'.jpg" onerror="this.onerror=null;this.src=\'img/'+x.c+'.jpg\'" alt=""><div>'+esc(x.d)+'<br><b>'+brl(x.p)+'</b></div></div>').join('');
+$('sacl').innerHTML=h}
+$('nvs').onclick=()=>{sacDraw();$('sac').style.display='flex'};
+$('sacx').onclick=()=>{$('sac').style.display='none'};$('sac').addEventListener('click',e=>{if(e.target.id==='sac')$('sac').style.display='none';const r=e.target.closest('[data-sr]');if(r){const i=PED.indexOf(r.dataset.sr);if(i>=0)PED.splice(i,1);localStorage.setItem('cliPed',JSON.stringify(PED));draw();sacDraw()}});
+navUpd();
 </script>
 </body>
 </html>
