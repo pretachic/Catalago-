@@ -141,7 +141,7 @@ body.sel .fbar,body.sel #fpan{display:none!important}
 <header><div class="wrap"><h1>Preta Chic 💛</h1><p>Acessórios originais com garantia de fábrica<br>Rua 6, 577 · Centro · Orlândia-SP</p></div></header>
 <div class="wrap">
 <div class="hello" id="hello">Oi, que bom ter você aqui! 😊 Escolha um <b>grupo</b>, use os <b>filtros</b> se quiser e toque em <b>🛒 Comprar</b> nas peças que amar. A gente te atende na hora pelo WhatsApp.</div>
-<button type="button" class="dbtn" data-datas="1">📅 Datas especiais: cadastre e a gente avisa quem te ama 💛</button>
+<button type="button" class="dbtn" data-datas="1">📅 Datas especiais: cadastre e a gente avisa quem te ama 💛</button><button type="button" id="mebtn" data-datas="1" style="display:none;margin:0 auto 10px;border:1px solid var(--hl);background:#fff;color:var(--acc);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85em">👤 Meus dados</button>
 <div class="sticky">
 <div class="tools"><input id="q" type="search" placeholder="🔎 Fale ou digite o que procura" aria-label="Procurar"><button id="mic" type="button" title="Falar o que procura" aria-label="Falar o que procura">🎤</button></div>
 <div class="row" id="cats"></div>
@@ -156,17 +156,25 @@ body.sel .fbar,body.sel #fpan{display:none!important}
 <footer>💳 Pix ou dinheiro com 5% de desconto · Até 10x sem juros na loja · Até 6x sem juros no link de pagamento (parcela mínima R$ 50)<br>🚚 Entrega grátis em Orlândia acima de R$ 50 · Enviamos para todo o Brasil pelos Correios<br>As fotos são das peças da nossa loja. Algumas são únicas: confirme a disponibilidade com a gente. 💛</footer>
 <a class="fab" id="fab" href="#">💬 Falar com a loja</a>
 <div id="toast"></div><nav id="nav"><button type="button" id="nvc" class="on"><i>🏠</i>Catálogo</button><button type="button" id="nvp"><i>🔎</i>Pesquisa</button><button type="button" id="nvs"><i>🛍️</i>Sacola<span class="bd" id="nvb"></span></button><button type="button" id="nvf"><i>💬</i>Falar</button></nav><div id="sac"><div class="in"><button class="x" type="button" id="sacx">Fechar</button><h3>🛍️ Minha sacola</h3><div id="sacl"></div></div></div>
-<div id="datas"><form class="in" id="dform"><b>📅 Suas datas especiais</b><p>A gente guarda o seu carrinho do desejo 🛒 e, perto dessas datas, avisa quem você quiser com as peças que você amou. 💛</p>
-<label>Seu nome<input name="nome" required maxlength="60"></label>
-<label>🎂 Seu aniversário<input name="aniv" placeholder="dia/mês, ex.: 12/06" maxlength="20"></label>
-<label>💍 Aniversário de casamento ou namoro<input name="casam" placeholder="dia/mês" maxlength="20"></label>
-<label>⭐ Outra data importante<input name="outra" placeholder="ex.: formatura 15/03" maxlength="60"></label>
-<label>🎁 Quem podemos avisar para te presentear?<input name="quem" placeholder="nome, ex.: Marcos (marido)" maxlength="60"></label>
-<label>📱 WhatsApp dessa pessoa<input name="tel" type="tel" placeholder="(16) 9...." maxlength="20"></label>
-<small>Só usamos esses dados para te avisar das datas e mostrar sua lista para quem vai te presentear.</small>
-<button type="submit" class="ok">Enviar pelo WhatsApp</button><button type="button" id="dx">Agora não</button></form></div>
+<div id="datas"><form class="in" id="dform"><b>👤 Meus dados e datas especiais</b><p>Com o seu cadastro a gente agiliza suas compras e entregas. E, perto das suas datas, avisa quem você quiser com as peças do seu carrinho do desejo 🛒💛</p>
+<label>Nome completo *<input name="nome_completo" required maxlength="80" autocomplete="name"></label>
+<label>📱 Seu WhatsApp *<input name="whatsapp" type="tel" required placeholder="(16) 9...." maxlength="20" autocomplete="tel"></label>
+<label>CPF (opcional)<input name="cpf" inputmode="numeric" placeholder="só para o cadastro e cupom fiscal" maxlength="14"></label>
+<label>CEP<input name="cep" inputmode="numeric" placeholder="00000-000" maxlength="9" autocomplete="postal-code"></label>
+<label>Rua<input name="rua" maxlength="100" autocomplete="address-line1"></label>
+<div style="display:flex;gap:8px"><label style="flex:1">Número<input name="numero" maxlength="10"></label><label style="flex:2">Complemento<input name="complemento" maxlength="60"></label></div>
+<label>Bairro<input name="bairro" maxlength="60"></label>
+<div style="display:flex;gap:8px"><label style="flex:3">Cidade<input name="cidade" maxlength="60"></label><label style="flex:1">UF<input name="uf" maxlength="2"></label></div>
+<b style="display:block;margin-top:14px">📅 Datas especiais</b>
+<label>🎂 Seu aniversário<input name="aniversario" placeholder="dia/mês, ex.: 12/06" maxlength="20"></label>
+<label>💍 Aniversário de casamento ou namoro<input name="casamento" placeholder="dia/mês" maxlength="20"></label>
+<label>⭐ Outra data importante<input name="outra_data" placeholder="ex.: formatura 15/03" maxlength="60"></label>
+<label>🎁 Quem podemos avisar para te presentear?<input name="avisar_nome" placeholder="nome, ex.: Marcos (marido)" maxlength="60"></label>
+<label>📱 WhatsApp dessa pessoa<input name="avisar_whatsapp" type="tel" placeholder="(16) 9...." maxlength="20"></label>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:12px"><input type="checkbox" name="lgpd" required style="width:auto;display:inline-block;margin-top:3px;flex:none"> <span>Autorizo a Preta Chic a guardar estes dados para meu cadastro, entregas e avisos das minhas datas, e a mostrar as peças do meu carrinho do desejo a quem eu indiquei. Posso pedir para alterar ou apagar quando quiser.</span></label>
+<button type="submit" class="ok" id="dok">Salvar meus dados</button><button type="button" id="dx">Agora não</button></form></div>
 <div id="who"><div class="in"><div class="gift" id="gw"><label><input type="checkbox" id="gon"> 🎁 É para presente? Embalagem com cartão escrito à mão</label><input id="gmsg" type="text" maxlength="200" placeholder="✍️ O que escrevemos no cartão? (opcional)" hidden></div><b id="wt">Com quem você quer falar? 😊</b><div id="wl"></div><button type="button" id="wx">Cancelar</button></div></div>
-<div id="bar"><div class="in" id="pin"><div class="t" id="pt"></div><button id="pclr" type="button">limpar</button><a id="psend" href="#" target="_blank" rel="noopener">📲 Enviar pedido no WhatsApp</a><button id="pfot" type="button">📸 Agora toque aqui para enviar as fotos das peças (escolha a conversa da loja no WhatsApp)</button></div><div class="in" id="lin"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><button type="button" data-datas="1" title="Datas especiais">📅 Datas</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar carrinho no WhatsApp</a></div></div>
+<div id="bar"><div class="in" id="pin"><div class="t" id="pt"></div><button id="pclr" type="button">limpar</button><a id="psend" href="#" target="_blank" rel="noopener">📲 Enviar pedido no WhatsApp</a><button id="pfot" type="button">📸 Agora toque aqui para enviar as fotos das peças (escolha a conversa da loja no WhatsApp)</button></div><div class="in" id="lin"><div class="t" id="bt"></div><button id="bclr" type="button">limpar</button><button type="button" data-datas="1" title="Meus dados e datas especiais">👤 Meus dados</button><a id="bsend" href="#" target="_blank" rel="noopener">Enviar carrinho no WhatsApp</a></div></div>
 <div id="zoom"><button type="button" id="zp" class="za" aria-label="Foto anterior" hidden>‹</button><button type="button" id="zn" class="za" aria-label="Próxima foto" hidden>›</button><span id="zc" hidden></span><img alt=""><p></p><div><button type="button" class="want" id="zw" style="border:0;border-radius:999px;padding:11px 18px;color:#fff;font:inherit;font-weight:700">🛒 Comprar</button> <button type="button">Fechar</button></div></div>
 <script>
 const WA='5516993597667',SELLERS=[['Amanda','5516981940029'],['Carol','5516982330026'],['Mari','5516993597667']],BASE='https://pretachic.github.io/Catalago-/';
@@ -362,12 +370,25 @@ $('gon').addEventListener('change',e=>{GIFT.on=e.target.checked;gsave()});
 $('gmsg').addEventListener('input',e=>{GIFT.m=e.target.value.trim();gsave()});
 {const nm=(new URLSearchParams(location.search).get('para')||'').trim().slice(0,40);if(nm){const n=esc(nm.charAt(0).toUpperCase()+nm.slice(1));$('hello').innerHTML='Oi, <b>'+n+'</b>! 💛 '+(location.hash.startsWith('#sel-')?'Fizemos esta <b>seleção especial para você</b>.':'Preparamos o nosso catálogo <b>especialmente para você</b> escolher com calma.')+' Gostou de alguma? Toque em <b>“Comprar”</b> em cada peça que quiser e depois em <b>“Enviar pedido no WhatsApp”</b>: a gente te atende na hora.';document.title='Seleção especial para '+nm+' · Preta Chic'}}
 $('dx').onclick=()=>$('datas').style.display='none';$('datas').addEventListener('click',e=>{if(e.target.id==='datas')$('datas').style.display='none'});
-$('dform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||'').toString().trim();const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);
-const t='Oi! Quero cadastrar minhas datas especiais na Preta Chic 📅\n\nNome: '+v('nome')+(v('aniv')?'\n🎂 Aniversário: '+v('aniv'):'')+(v('casam')?'\n💍 Casamento/namoro: '+v('casam'):'')+(v('outra')?'\n⭐ Outra data: '+v('outra'):'')+(v('quem')?'\n🎁 Pode avisar: '+v('quem')+(v('tel')?' – '+v('tel'):''):'')+(S.length?'\n\n♡ Minha lista de desejos:\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n'):'');
-$('datas').style.display='none';try{localStorage.setItem('pcDatas','1')}catch(_){}document.querySelectorAll('.dbtn').forEach(b=>b.style.display='none');pick(t,false)});try{if(localStorage.getItem('pcDatas'))document.querySelectorAll('.dbtn').forEach(b=>b.style.display='none')}catch(_){}
+const CADEP='';const MEK='pcMe';const meGet=()=>{try{return JSON.parse(localStorage.getItem(MEK)||'{}')}catch(_){return {}}};
+const dHide=()=>{document.querySelectorAll('.dbtn').forEach(b=>b.style.display='none');const m=$('mebtn');if(m)m.style.display=''};
+const dFill=()=>{const m=meGet(),f=$('dform');Object.keys(m).forEach(k=>{if(f.elements[k]&&k!=='cpf'&&f.elements[k].type!=='checkbox')f.elements[k].value=m[k]})};
+$('dform').elements.cep.addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c.length!==8)return;fetch('https://viacep.com.br/ws/'+c+'/json/').then(r=>r.json()).then(j=>{if(j.erro)return;const f=$('dform').elements;if(!f.rua.value)f.rua.value=j.logradouro||'';if(!f.bairro.value)f.bairro.value=j.bairro||'';f.cidade.value=j.localidade||f.cidade.value;f.uf.value=j.uf||f.uf.value;f.numero.focus()}).catch(()=>{})});
+const cart=()=>LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean).map(x=>(x.rf||x.c.replace(/[a-z]$/,''))+' '+x.d+' '+brl(x.p)).join(' | ');
+const cadPost=o=>fetch(CADEP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});
+$('dform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||'').toString().trim();
+const o={};['nome_completo','whatsapp','cpf','cep','rua','numero','complemento','bairro','cidade','uf','aniversario','casamento','outra_data','avisar_nome','avisar_whatsapp'].forEach(k=>o[k]=v(k));o.autorizou_lgpd=!!f.get('lgpd');o.carrinho_desejo=cart();o.origem='catalogo cliente';
+const keep=Object.assign({},o);delete keep.cpf;delete keep.carrinho_desejo;delete keep.autorizou_lgpd;try{localStorage.setItem(MEK,JSON.stringify(keep));localStorage.setItem('pcDatas','1');localStorage.setItem('pcCartSync',o.carrinho_desejo)}catch(_){}
+$('datas').style.display='none';dHide();
+if(CADEP){cadPost(o).then(()=>toast('Pronto, guardamos seus dados 💛')).catch(()=>toast('Não consegui salvar agora. Tente de novo mais tarde.'));return}
+const S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);
+const t='Oi! Quero fazer meu cadastro na Preta Chic 📅\n\nNome: '+o.nome_completo+'\nWhatsApp: '+o.whatsapp+(o.cpf?'\nCPF: '+o.cpf:'')+(o.rua?'\nEndereço: '+o.rua+', '+o.numero+(o.complemento?' '+o.complemento:'')+' – '+o.bairro+' – '+o.cidade+'/'+o.uf+(o.cep?' – CEP '+o.cep:''):'')+(o.aniversario?'\n🎂 Aniversário: '+o.aniversario:'')+(o.casamento?'\n💍 Casamento/namoro: '+o.casamento:'')+(o.outra_data?'\n⭐ Outra data: '+o.outra_data:'')+(o.avisar_nome?'\n🎁 Pode avisar: '+o.avisar_nome+(o.avisar_whatsapp?' – '+o.avisar_whatsapp:''):'')+(S.length?'\n\n♡ Minha lista de desejos:\n'+S.map(x=>'• Cód. '+(x.rf||x.c.replace(/[a-z]$/,''))+' – '+x.d+' – '+brl(x.p)+'\n  '+BASE+'p/'+x.c+'.html').join('\n'):'');
+pick(t,false)});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-datas]'))setTimeout(dFill,0)},true);
+window.__cartSync=()=>{if(!CADEP)return;const m=meGet();if(!m.whatsapp||!localStorage.getItem('pcDatas'))return;const c=cart();if(c===localStorage.getItem('pcCartSync'))return;localStorage.setItem('pcCartSync',c);cadPost({tipo:'carrinho',whatsapp:m.whatsapp,carrinho_desejo:c}).catch(()=>{})};try{if(localStorage.getItem('pcDatas'))dHide()}catch(_){}
 $('fab').href=wa('Oi! Vim pelo catálogo da Preta Chic e queria uma ajuda para escolher uma peça 😊');
 addEventListener('hashchange',()=>{read();draw()});let FY=0,FY2=0;addEventListener('popstate',()=>{const lv2=!!(st.t||st.all2);st.all=false;st.allk=false;read();lim=40;draw();setTimeout(()=>scrollTo(0,lv2?FY2:FY),30)});
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);setNEWD();read();draw()});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d.filter(x=>!x.hj&&!x.au&&x.p>0);setNEWD();read();draw();try{window.__cartSync()}catch(_){}});
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.xa');if(!b)return;e.stopPropagation();e.preventDefault();const c=b.parentNode.querySelector('.car');c.scrollBy({left:(+b.dataset.xd)*c.clientWidth,behavior:'smooth'})},true);addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('car')||!c.parentNode.classList.contains('xfw'))return;const n=c.parentNode.querySelector('.xn');if(n)n.textContent='📷 '+(Math.round(c.scrollLeft/c.clientWidth)+1)+'/'+c.children.length},true);
 document.body.classList.add('nav');
 const FPT={tipo:['Tipo de peça','pode marcar mais de uma'],metal:['Metal','pode marcar mais de um'],valor:['Valor','pode marcar mais de uma faixa'],cor:['Cor','pode marcar mais de uma'],qtd:['Quantidade','quantas peças iguais você precisa']};
@@ -396,5 +417,5 @@ $('nvs').onclick=()=>{sacDraw();$('sac').style.display='flex'};
 $('sacx').onclick=()=>{$('sac').style.display='none'};$('sac').addEventListener('click',e=>{if(e.target.id==='sac')$('sac').style.display='none';const r=e.target.closest('[data-sr]');if(r){const i=PED.indexOf(r.dataset.sr);if(i>=0)PED.splice(i,1);localStorage.setItem('cliPed',JSON.stringify(PED));draw();sacDraw()}});
 navUpd();
 </script>
-<script>(function(){var CV='2026121881';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
+<script>(function(){var CV='2026121882';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
 </html>
