@@ -317,14 +317,15 @@ if(FD.length){const L0=L[0]||FD[0][1][0];$('grid').innerHTML=(L.length?'<button 
 $('grid').innerHTML=L.length?L.slice(0,lim).map(card).join(''):'<div class="empty">Poxa, não encontrei peças com essas escolhas 😕<br>Tente outra faixa de preço ou outra cor,<br>ou <a href="'+wa('Oi! Estou procurando '+(st.k?nm:'uma peça')+' e não achei no catálogo. Pode me ajudar?')+'" target="_blank" rel="noopener">fale com a gente no WhatsApp</a> que a gente procura pra você!</div>';
 $('more').hidden=L.length<=lim;$('fim').hidden=!(L.length>40&&L.length<=lim);LAST=L;if(location.hash!==hash())history.replaceState(history.state,'',hash());bar()}
 function bar(){const cod=x=>(x.rf||x.c.replace(/[a-z]$/,'')),ln=x=>'• Cód. '+cod(x)+' – '+x.d+' – '+(qn(x)>1?qn(x)+' × '+brl(x.p)+' = '+brl(x.p*qn(x)):brl(x.p));
+const BU='https://pretachic.github.io/Catalago-/',FT=L=>L.length===1?'\n\n📸 Foto da peça: '+BU+'p/'+L[0].c+'.html':'\n\n📸 Fotos das '+L.length+' peças: '+BU+'pedido.html?i='+L.map(x=>x.c+':'+qn(x)).join(',');
 const P=PED.map(c=>D.find(x=>x.c===c)).filter(Boolean),S=LIKE.map(c=>D.find(x=>x.c===c)).filter(Boolean);
 $('bar').style.display=(P.length||S.length)?'block':'none';$('fab').style.display=(P.length||S.length)?'none':'block';$('pin').style.display=P.length?'flex':'none';$('lin').style.display=S.length?'flex':'none';
 const sum=L=>[L.reduce((a,x)=>a+x.p*qn(x),0),L.reduce((a,x)=>a+PXV(x)*qn(x),0),L.reduce((a,x)=>a+qn(x),0)];
 if(P.length){const[t,px,n]=sum(P);$('pt').innerHTML='<b>🛍️ Meu pedido: '+n+(n===1?' peça':' peças')+'</b> · Total '+brl(t)+' · Pix '+brl(px);
 $('psend').textContent='📲 Enviar pedido no WhatsApp';
-$('psend').href=wa('Oi! Quero fazer este pedido no catálogo da Preta Chic 😍\n\n'+P.map(ln).join('\n')+'\n\nTotal: '+brl(t)+' (Pix '+brl(px)+')\nAinda estão disponíveis?')}
+$('psend').href=wa('Oi! Quero fazer este pedido no catálogo da Preta Chic 😍\n\n'+P.map(ln).join('\n')+FT(P)+'\n\nTotal: '+brl(t)+' (Pix '+brl(px)+')\nAinda estão disponíveis?')}
 if(S.length){const[t,px,n]=sum(S);$('bt').innerHTML='<b>🛒 Carrinho do desejo: '+n+(n===1?' peça':' peças')+'</b> · Total '+brl(t)+' · Pix '+brl(px);
-$('bsend').href=wa('Oi! Montei meu carrinho do desejo no catálogo da Preta Chic 😍\n\n'+S.map(ln).join('\n')+'\n\nTotal: '+brl(t)+' (Pix '+brl(px)+')\nAinda estão disponíveis?')}}
+$('bsend').href=wa('Oi! Montei meu carrinho do desejo no catálogo da Preta Chic 😍\n\n'+S.map(ln).join('\n')+FT(S)+'\n\nTotal: '+brl(t)+' (Pix '+brl(px)+')\nAinda estão disponíveis?')}}
 async function fotos(L){const fs=[];for(const x of L){try{const r=await fetch('c/'+x.c+'.jpg');if(r.ok)fs.push(new File([await r.blob()],x.c+'.jpg',{type:'image/jpeg'}))}catch(e){}}
 if(!fs.length){toast('Não consegui carregar as fotos. Tente de novo 🙏');return}
 if(navigator.canShare&&navigator.canShare({files:fs})){try{await navigator.share({files:fs})}catch(e){}return}
@@ -436,5 +437,5 @@ function orcBar(){var b=document.getElementById('orcbar');if(!b)return;var n=ORC
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-orc]');if(t){var c=t.dataset.orc,i=ORC.indexOf(c);if(i<0)ORC.push(c);else ORC.splice(i,1);try{localStorage.setItem('pcOrc',JSON.stringify(ORC))}catch(_){}var o=i<0;document.querySelectorAll('[data-orc="'+c+'"]').forEach(function(b){b.setAttribute('aria-pressed',o);b.textContent=o?'✓ Na lista de orçamento':'📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcclr'){ORC.length=0;try{localStorage.removeItem('pcOrc')}catch(_){}document.querySelectorAll('[data-orc]').forEach(function(b){b.setAttribute('aria-pressed','false');b.textContent='📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcsend'){var L=ORC.map(function(c){var x=AL.find(function(y){return y.c===c});return x?'• Modelo '+(x.rf||x.c)+' – '+BASE+'p/'+x.c+'.html':null}).filter(Boolean);var t='Oi! Gostaria de receber o orçamento destas alianças de ouro 18k 💍\n\n'+L.join('\n')+'\n\nPode me passar os valores e o prazo?';pick(t,false)}});
-</script><script>(function(){var CV='2026121946';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
+</script><script>(function(){var CV='2026121947';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script></body>
 </html>
