@@ -248,7 +248,7 @@ acessorios:[['tic-tac','Tic tac',R(/tic tac|tic-tac/)],['piranhas','Piranhas em 
 personalizados:[['pzfem','Feminino',x=>(!INF(x)||x.ia===1)&&x.g!=='Masculino'],['pzmasc','Masculino',x=>!INF(x)&&x.g!=='Feminino'],['pzinf','Infantil',x=>INF(x)||x.ia===1]],
 bolsas:[['lisas','Clutches lisas',x=>x.pd===0],['pedrarias','Clutches com pedrarias',x=>x.pd!==0]],
 difusores:[['difusor','Difusores',R(/^(?!.*refil)difusor/)],['refil','Refil',R(/refil/)],['spray','Spray de ambiente',R(/^spray|home spray|agua perfumada/)],['sabonete','Sabonete líquido',R(/^sabonete/)],['vela','Velas',R(/^vela/)]]};
-SUBS.berloques=[['vida','Pulseira da Vida',x=>VIDA(x)]].concat(SUBS.berloques.map(e=>[e[0],e[1],x=>!VIDA(x)&&e[2](x)]));
+SUBS.berloques=[['vida','Pulseira da Vida',x=>VIDA(x)],['infantil','Berloques infantis',x=>INF(x)&&!['a','o'].includes(PQ.g||st.g)]].concat(SUBS.berloques.map(e=>[e[0],e[1],x=>!VIDA(x)&&e[2](x)]));
 const GO=(x,k)=>!!(x.go&&x.go.includes(k)),GI=(x,k)=>!!(x.gi&&x.gi.includes(k));function subList(k,L){return subList0(k,L).map(e=>e[0]==='outros'?e:[e[0],e[1],x=>GO(x,e[0])?false:GI(x,e[0])?true:(k==='colares'&&PZ(x)&&['correntes','escapularios'].includes(e[0]))?false:e[2](x)])}function subList0(k,L){const S=SUBS[k];if(!S)return [];if(S!=='dyn')return S;
  if(k==='swarovski'||k==='novidades'){const seen=new Set(L.map(K));return CATS.filter(c=>seen.has(c[0])).map(c=>[c[0],c[1],x=>K(x)===c[0]])}
  if(k==='aneis'){const A=[...new Set(L.flatMap(AROS))].sort((a,b)=>a-b).map(v=>['aro'+v,'Aro '+v,x=>AROS(x).includes(v)]);return A.concat([['personalizados','Personalizados',ENC]])}
@@ -481,14 +481,14 @@ $('nvs').onclick=()=>{sacDraw();$('sac').style.display='flex'};
 $('sacx').onclick=()=>{$('sac').style.display='none'};$('sac').addEventListener('click',e=>{if(e.target.id==='sac')$('sac').style.display='none';const r=e.target.closest('[data-sr]');if(r){const i=PED.indexOf(r.dataset.sr);if(i>=0)PED.splice(i,1);localStorage.setItem('cliPed',JSON.stringify(PED));draw();sacDraw()}});
 navUpd();
 </script>
-<script>if(LOJA)document.write('<script src="loja.js?v=2026122032"><\/script>')</script>
+<script>if(LOJA)document.write('<script src="loja.js?v=2026122033"><\/script>')</script>
 <div id="orcbar" hidden><button type="button" id="orcsend"></button><button type="button" id="orcclr" aria-label="Limpar lista">✕</button></div>
 <script>
 function orcBar(){var b=document.getElementById('orcbar');if(!b)return;var n=ORC.length;b.hidden=!n;document.getElementById('orcsend').textContent='📝 Enviar pedido de orçamento ('+n+(n===1?' aliança)':' alianças)');}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-orc]');if(t){var c=t.dataset.orc,i=ORC.indexOf(c);if(i<0)ORC.push(c);else ORC.splice(i,1);try{localStorage.setItem('pcOrc',JSON.stringify(ORC))}catch(_){}var o=i<0;document.querySelectorAll('[data-orc="'+c+'"]').forEach(function(b){b.setAttribute('aria-pressed',o);b.textContent=o?'✓ Na lista de orçamento':'📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcclr'){ORC.length=0;try{localStorage.removeItem('pcOrc')}catch(_){}document.querySelectorAll('[data-orc]').forEach(function(b){b.setAttribute('aria-pressed','false');b.textContent='📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcsend'){var L=ORC.map(function(c){var x=AL.find(function(y){return y.c===c});return x?'• Modelo '+(x.rf||x.c)+' – '+BASE+'p/'+x.c+'.html':null}).filter(Boolean);var t='Oi! Gostaria de receber o orçamento destas alianças de ouro 18k 💍\n\n'+L.join('\n')+'\n\nPode me passar os valores e o prazo?';pick(t,false)}});
-</script><script>(function(){var CV='2026122032';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script>
+</script><script>(function(){var CV='2026122033';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script>
 <script>
 (function(){const U=window.PEDURL||'';const ADM=()=>localStorage.getItem('pcAdm');
 if(U&&!/[?&]loja/.test(location.search)&&localStorage.getItem('pcLoja')!=='1'&&!ADM()){let v=localStorage.getItem('pcVid');if(!v){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem('pcVid',v)}
