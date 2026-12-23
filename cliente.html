@@ -480,14 +480,14 @@ $('nvs').onclick=()=>{sacDraw();$('sac').style.display='flex'};
 $('sacx').onclick=()=>{$('sac').style.display='none'};$('sac').addEventListener('click',e=>{if(e.target.id==='sac')$('sac').style.display='none';const r=e.target.closest('[data-sr]');if(r){const i=PED.indexOf(r.dataset.sr);if(i>=0)PED.splice(i,1);localStorage.setItem('cliPed',JSON.stringify(PED));draw();sacDraw()}});
 navUpd();
 </script>
-<script>if(LOJA)document.write('<script src="loja.js?v=2026122027"><\/script>')</script>
+<script>if(LOJA)document.write('<script src="loja.js?v=2026122028"><\/script>')</script>
 <div id="orcbar" hidden><button type="button" id="orcsend"></button><button type="button" id="orcclr" aria-label="Limpar lista">✕</button></div>
 <script>
 function orcBar(){var b=document.getElementById('orcbar');if(!b)return;var n=ORC.length;b.hidden=!n;document.getElementById('orcsend').textContent='📝 Enviar pedido de orçamento ('+n+(n===1?' aliança)':' alianças)');}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-orc]');if(t){var c=t.dataset.orc,i=ORC.indexOf(c);if(i<0)ORC.push(c);else ORC.splice(i,1);try{localStorage.setItem('pcOrc',JSON.stringify(ORC))}catch(_){}var o=i<0;document.querySelectorAll('[data-orc="'+c+'"]').forEach(function(b){b.setAttribute('aria-pressed',o);b.textContent=o?'✓ Na lista de orçamento':'📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcclr'){ORC.length=0;try{localStorage.removeItem('pcOrc')}catch(_){}document.querySelectorAll('[data-orc]').forEach(function(b){b.setAttribute('aria-pressed','false');b.textContent='📝 Solicitar orçamento'});orcBar();return}
 if(e.target.id==='orcsend'){var L=ORC.map(function(c){var x=AL.find(function(y){return y.c===c});return x?'• Modelo '+(x.rf||x.c)+' – '+BASE+'p/'+x.c+'.html':null}).filter(Boolean);var t='Oi! Gostaria de receber o orçamento destas alianças de ouro 18k 💍\n\n'+L.join('\n')+'\n\nPode me passar os valores e o prazo?';pick(t,false)}});
-</script><script>(function(){var CV='2026122027';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script>
+</script><script>(function(){var CV='2026122028';function ck(){fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(v){v=v.trim();if(v&&v!==CV&&sessionStorage.getItem('cvr')!==v){sessionStorage.setItem('cvr',v);var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}).catch(function(){})}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck()})})();</script>
 <script>
 (function(){const U=window.PEDURL||'';const ADM=()=>localStorage.getItem('pcAdm');
 if(U&&!/[?&]loja/.test(location.search)&&localStorage.getItem('pcLoja')!=='1'&&!ADM()){let v=localStorage.getItem('pcVid');if(!v){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem('pcVid',v)}
